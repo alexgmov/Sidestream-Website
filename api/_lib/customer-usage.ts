@@ -867,15 +867,17 @@ async function readSourceUpperHighWater(
   licenseNamespace: LicenseNamespace,
   lowerReceivedAt: Date,
 ) {
+  // Qualify the ordering columns so PostgreSQL uses the timestamp index, not
+  // the formatted received_at output alias, while retaining microsecond output.
   const result = await source.query(
     `select ${preciseTimestampSql("received_at")} as received_at, telemetry_event_id
-     from ${schema}.${CUSTOMER_USAGE_SOURCE_TABLE}
+     from ${schema}.${CUSTOMER_USAGE_SOURCE_TABLE} source
      where received_at >= $1
        and schema_version = any($2::text[])
        and coalesce(nullif(build_channel, ''), 'production') = any($3::text[])
        and install_id_hash ~ '^[0-9a-f]{64}$'
        and occurred_at is not null
-     order by received_at desc, telemetry_event_id desc
+     order by source.received_at desc, source.telemetry_event_id desc
      limit 1`,
     [
       lowerReceivedAt,

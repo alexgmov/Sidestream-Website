@@ -816,6 +816,16 @@ requires the new API before its Channels proxy can succeed.
 
 #### Measurable acquisition and retention funnel
 
+**November 25 audit:** Production usage aggregates stop on August 2 even though
+raw telemetry is current. Recent zero-open/zero-download results are incomplete
+reporting, not measured customer abandonment. The source high-water query now
+orders indexed raw timestamps before formatting, preserving microseconds; its
+regression is in `tests/customer-360/usage-sync-postgres.test.mjs`. A separate
+aggregate-query timeout and historical recovery remain unresolved. See
+[the conversion audit and recovery boundary](docs/conversion-audit-2026-11-25.md)
+before using this report for a new conversion decision. A source fix is not proof
+of deployed reporting recovery.
+
 `POST /api/internal/customers/funnel` uses the same
 `SIDESTREAM_CRM_ADMIN_SECRET`, POST-only, no-browser-origin, no-store boundary as
 the Customer 360 list/detail routes. Its body is exactly `licenseNamespace`,

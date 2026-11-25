@@ -26,6 +26,7 @@ const INSTALLER_ONLY_HASH = "d".repeat(64);
 const BULK_EVENT_COUNT = 120;
 const {
   buildTelemetryPoolOptions,
+  readSourceUpperHighWater,
   runCustomerUsageSync,
   runCustomerUsageSessionRescan,
 } = await loadCustomerUsageTestModule(
@@ -57,6 +58,7 @@ async function loadCustomerUsageTestModule(sourceUrl, injectedModules) {
       `from ${JSON.stringify(injectedModuleUrl(bindings))}`,
     );
   }
+  executable += "\nexport { readSourceUpperHighWater };\n";
   return import(`data:text/javascript;charset=utf-8,${encodeURIComponent(executable)}`);
 }
 
@@ -162,6 +164,43 @@ test("daily usage sync is read-only, resumable, idempotent, and UTC-windowed", {
     await seedInitialTelemetry(adminPool, quotedSource);
     let unseenProfileId = "";
     let unseenSnapshot;
+
+    await t.test("source high-water reads sort indexed timestamps before formatting", async () => {
+      const client = await sourcePool.connect();
+      try {
+        await client.query("begin read only");
+        // Prove that the reader can use the source index, even with the small
+        // fixture. Sorting the formatted output alias instead defeats that index.
+        await client.query("set local enable_seqscan = off");
+        const plans = [];
+        const source = {
+          async query(sql, parameters) {
+            const explained = await client.query(`explain (format json) ${sql}`, parameters);
+            plans.push(explained.rows[0]["QUERY PLAN"][0].Plan);
+            return client.query(sql, parameters);
+          },
+        };
+        const upper = await readSourceUpperHighWater(
+          source, sourceSchema, "test", new Date("2026-01-01T00:00:00Z"),
+        );
+        assert.match(upper.receivedAt, /\.\d{6}Z$/);
+        for (const plan of plans) {
+          const nodes = [];
+          const visit = (node) => {
+            nodes.push(node);
+            for (const child of node.Plans || []) visit(child);
+          };
+          visit(plan);
+          assert.ok(nodes.some((node) => node["Index Name"] === "sidestream_telemetry_events_high_water_idx"));
+          assert.equal(nodes.some((node) => (node["Sort Key"] || [])
+            .some((key) => key.includes("to_char"))), false,
+          "the newest-event query must not sort formatted text across telemetry history");
+        }
+      } finally {
+        await client.query("rollback");
+        client.release();
+      }
+    });
 
     await t.test("source aggregate egress stays bucket-bounded and crash retry converges", async () => {
       let crashed = false;
