@@ -239,8 +239,17 @@ test("browser GET treats missing cookie as safe unknown and always uses hardened
   );
   assert.doesNotMatch(response.body, /<script\b|<link\b|\s(?:src|href|style|on\w+)\s*=/i);
   assert.equal(response.headers.get("content-length"), String(Buffer.byteLength(response.body)));
-  assert.match(response.body, /Sidestream connected\./);
-  assert.match(response.body, /Return to Premiere Pro\./);
+  const bodyText = response.body.match(/<body>([\s\S]*?)<\/body>/)[1]
+    .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  assert.equal(bodyText, "Sidestream connected Get back to making magic");
+
+  // Vercel must preserve the handler's stylesheet hash instead of overriding
+  // it with a policy that silently blocks the confirmation page's CSS.
+  const vercel = JSON.parse(await readFile(new URL("../../vercel.json", import.meta.url), "utf8"));
+  const routeHeaders = vercel.headers.find(({ source }) =>
+    source === "/api/installation/claim-complete"
+  ).headers;
+  assert.equal(routeHeaders.some(({ key }) => key.toLowerCase() === "content-security-policy"), false);
   for (const forbidden of [INSTALL, RECEIPT, "nonce=", "profile", "email"]) {
     assert.equal(response.body.includes(forbidden), false, forbidden);
   }

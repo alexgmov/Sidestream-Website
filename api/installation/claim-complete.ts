@@ -21,108 +21,33 @@ const STYLES = `
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
+    display: grid;
+    place-items: center;
     margin: 0;
     min-height: 100vh;
     min-height: 100svh;
+    padding: 24px;
     background: #080809;
     color: #f5f5f7;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .shell {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    min-height: 100vh;
-    min-height: 100svh;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 28px 24px;
-  }
-  .brand {
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-  main {
-    width: 100%;
-    max-width: 520px;
-    justify-self: center;
-    align-self: center;
-    padding: 64px 0 88px;
-    text-align: center;
-  }
-  .confirmation {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 28px;
-    border: 1px solid #264a39;
-    border-radius: 50%;
-    background: #10241a;
-  }
-  .confirmation::after {
-    content: "";
-    width: 23px;
-    height: 13px;
-    margin-top: -6px;
-    border-left: 3px solid #6ee7a0;
-    border-bottom: 3px solid #6ee7a0;
-    transform: rotate(-45deg);
-  }
+  main { transform: translateY(-5vh); }
   h1 {
     margin: 0;
-    font-size: clamp(32px, 6vw, 46px);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1.12;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-align: center;
     text-wrap: balance;
   }
-  .description {
-    margin: 16px 0 0;
+  p {
+    margin: 12px 0 0;
     color: #a1a1aa;
-    font-size: 17px;
-    line-height: 1.6;
-  }
-  .next-step {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    max-width: 420px;
-    margin: 36px auto 0;
-    padding: 22px;
-    border: 1px solid #2a2a2e;
-    border-radius: 16px;
-    background: #131315;
-    text-align: left;
-  }
-  .premiere-icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 48px;
-    height: 48px;
-    border-radius: 10px;
-    background: #00005b;
-    color: #9999ff;
-    font-size: 25px;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-  }
-  h2 {
-    margin: 0;
     font-size: 16px;
-    font-weight: 600;
     line-height: 1.5;
-  }
-  .next-step p {
-    margin: 4px 0 0;
-    color: #a1a1aa;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-  @media (max-width: 380px) {
-    .shell { padding: 24px 20px; }
-    .next-step { gap: 12px; padding: 18px 16px; }
+    text-align: center;
   }
 `;
 
@@ -138,21 +63,10 @@ const HTML = `<!doctype html>
   <style>${STYLES}</style>
 </head>
 <body>
-  <div class="shell">
-    <header class="brand">Sidestream</header>
-    <main aria-labelledby="connected-title">
-      <div class="confirmation" aria-hidden="true"></div>
-      <h1 id="connected-title">Sidestream connected.</h1>
-      <p class="description">You can close this tab now.</p>
-      <section class="next-step" aria-labelledby="next-step-title">
-        <span class="premiere-icon" aria-hidden="true">Pr</span>
-        <div>
-          <h2 id="next-step-title">Return to Premiere Pro.</h2>
-          <p>Continue in the Sidestream panel.</p>
-        </div>
-      </section>
-    </main>
-  </div>
+  <main>
+    <h1>Sidestream connected</h1>
+    <p>Get back to making magic</p>
+  </main>
 </body>
 </html>`;
 
