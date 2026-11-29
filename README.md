@@ -821,7 +821,17 @@ raw telemetry is current. Recent zero-open/zero-download results are incomplete
 reporting, not measured customer abandonment. The source high-water query now
 orders indexed raw timestamps before formatting, preserving microseconds; its
 regression is in `tests/customer-360/usage-sync-postgres.test.mjs`. A separate
-aggregate-query timeout and historical recovery remain unresolved. See
+aggregate-query repair adds redundant installation and UTC time bounds so the
+telemetry source's `(install_id_hash, occurred_at)` index can serve each batch.
+The exact per-install two-day matching rule remains unchanged. Resume checkpoints
+preserve PostgreSQL microseconds. Outcome and platform fields are decoded only
+for event types that consume them; other events still retain their original
+installation/day coverage. Usage-reader connections explicitly enable sorts and
+disable JIT, avoiding expensive inherited role settings without altering the
+database role or other services. The source index is an explicitly attested
+collector-database operation described by
+`ops/telemetry/customer-usage-install-time-index.sql`, not a Website migration.
+Historical recovery still requires live completion and freshness verification. See
 [the conversion audit and recovery boundary](docs/conversion-audit-2026-11-25.md)
 before using this report for a new conversion decision. A source fix is not proof
 of deployed reporting recovery.

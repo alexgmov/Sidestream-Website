@@ -135,7 +135,11 @@ export function parseCustomerUsageSyncArgs(argv) {
 
 export function authenticatedPostgresPoolOptions(connectionString, { readOnly = false } = {}) {
   try {
-    return authenticatedOperatorPoolOptions(connectionString, { readOnly });
+    const options = authenticatedOperatorPoolOptions(connectionString, { readOnly });
+    return readOnly ? {
+      ...options,
+      options: `${options.options} -c jit=off -c enable_sort=on`,
+    } : options;
   } catch (error) {
     if (error instanceof Customer360OperatorGuardError) {
       throw new CustomerUsageOperatorError(error.message);

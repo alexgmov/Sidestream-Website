@@ -115,6 +115,8 @@ test("daily usage sync is read-only, resumable, idempotent, and UTC-windowed", {
     await adminPool.query(`create role ${quotedRole} login password ${quoteLiteral(sourcePassword)}`);
     roleCreated = true;
     await adminPool.query(`alter role ${quotedRole} set default_transaction_read_only = on`);
+    await adminPool.query(`alter role ${quotedRole} set enable_sort = off`);
+    await adminPool.query(`alter role ${quotedRole} set jit = on`);
     await adminPool.query(`grant connect on database ${quoteIdentifier(
       (await adminPool.query("select current_database() as name")).rows[0].name,
     )} to ${quotedRole}`);
@@ -129,6 +131,8 @@ test("daily usage sync is read-only, resumable, idempotent, and UTC-windowed", {
     sourcePool = new Pool(buildTelemetryPoolOptions(sourceUrl.toString()));
     const readOnly = await sourcePool.query("show transaction_read_only");
     assert.equal(readOnly.rows[0].transaction_read_only, "on");
+    assert.equal((await sourcePool.query("show jit")).rows[0].jit, "off");
+    assert.equal((await sourcePool.query("show enable_sort")).rows[0].enable_sort, "on");
     await assert.rejects(
       sourcePool.query(
         `insert into ${quotedSource}.sidestream_telemetry_events (
@@ -609,6 +613,64 @@ test("daily usage sync is read-only, resumable, idempotent, and UTC-windowed", {
         schema_usage: false,
         table_select: false,
       });
+    });
+
+    await t.test("recovery preserves microsecond cursors and uses indexed installation/time bounds", async () => {
+      // Give the planner an unrelated history large enough to distinguish a
+      // bounded install/day lookup from scanning all source history.
+      await adminPool.query(`insert into ${quotedSource}.sidestream_telemetry_events (
+        telemetry_event_id, install_id_hash, event_name, occurred_at, received_at,
+        schema_version, build_channel
+      ) select 'plan-history-' || n, md5(n::text) || md5(n::text),
+        'session_heartbeat', '2024-01-01'::timestamptz, '2024-01-01'::timestamptz,
+        '0.2.0', 'test' from generate_series(1, 20000) n`);
+      await adminPool.query(`analyze ${quotedSource}.sidestream_telemetry_events`);
+      const source = await sourcePool.connect();
+      const batches = [];
+      try {
+        await source.query("begin read only");
+        await source.query("set local enable_seqscan = off");
+        await runCustomerUsageSessionRescan({
+          targetPool: adminPool,
+          telemetryPool: {
+            async query(sql, parameters) {
+              if (sql.startsWith("with batch_events")) {
+                batches.push({ sql, parameters });
+              }
+              return source.query(sql, parameters);
+            },
+          },
+          targetSchema,
+          telemetrySchema: sourceSchema,
+          licenseNamespace: "test",
+          checkpoint: {
+            receivedAt: "2026-03-08T07:00:00.123456Z",
+            telemetryEventId: "recovery-start",
+          },
+          batchSize: 25,
+          maxBatches: 1,
+          now: new Date("2026-11-30T00:00:00Z"),
+        });
+        assert.equal(batches.length, 1);
+        assert.equal(batches[0].parameters[0], "2026-03-08T07:00:00.123456Z");
+        const explained = await source.query(
+          `explain (format json) ${batches[0].sql}`, batches[0].parameters,
+        );
+        const nodes = [];
+        const visit = (node) => {
+          nodes.push(node);
+          for (const child of node.Plans || []) visit(child);
+        };
+        visit(explained.rows[0]["QUERY PLAN"][0].Plan);
+        assert.ok(nodes.some((node) =>
+          node["Index Name"] === "sidestream_telemetry_events_install_day_idx"
+          && /occurred_at >=/.test(node["Index Cond"] || "")
+          && /occurred_at </.test(node["Index Cond"] || "")),
+        `the bounded replay must use the installation/time index for both time boundaries: ${JSON.stringify(nodes.map((node) => ({ type: node["Node Type"], index: node["Index Name"], condition: node["Index Cond"] })))}`);
+      } finally {
+        await source.query("rollback");
+        source.release();
+      }
     });
   } finally {
     if (sourcePool) await sourcePool.end().catch(() => {});

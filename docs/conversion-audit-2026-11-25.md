@@ -1,5 +1,66 @@
 # Conversion audit: November 25, 2026
 
+## Authorized recovery: November 29
+
+Alex approved the broader telemetry recovery and reconciliation of local `main`.
+The two local fixes were rebased unchanged onto the canonical Windows release
+`5e63aaa`; a Git recovery bundle preserves the original commits. The production
+API was verified on `5e63aaa`, with the same August 2 usage checkpoint and a failed
+November 29 daily sync. Telemetry had approximately 26.3 million rows and the
+host had 47 GiB free before the source index build.
+
+The batch read now exposes redundant installation and half-open UTC occurrence
+bounds to PostgreSQL's installation/time index while retaining its original
+per-install two-day condition and terminal-outcome rules. Replay no longer
+truncates microseconds when loading a persisted checkpoint. PostgreSQL tests
+cover the indexed plan with unrelated historical data and precise cursor
+continuation, in addition to the existing outcome, privacy and replay checks.
+
+The concurrent index build completed with `indisvalid=true` and
+`indisready=true`; its size is 2,767,478,784 bytes. The original source schema is
+preserved in the root-only recovery directory. Indexing alone did not resolve
+the batch timeout: a 25-event batch expanded to 70,790 source rows and spent most
+of its 12.2 seconds reading and decoding payloads. Decoding outcome/platform
+fields only for their consuming event types reduced the stalled 250-event batch
+to 7.6 seconds and a recent 1,000-event batch to 7.7 seconds. A bounded 25-event
+comparison returned exactly identical aggregate rows before and after this
+change.
+
+The deployed reader role also inherits `enable_sort=off` with JIT enabled;
+the guarded query still timed out with those settings. The runtime and operator
+usage-reader connections now select `enable_sort=on` and `jit=off`, while
+retaining read-only mode and the existing timeouts. No role-wide settings were
+changed. Disposable PostgreSQL tests reproduce and override the inherited
+settings. These timings are qualification samples, not a completed replay or a
+guarantee that every historical batch will fit the timeout.
+
+Final qualification found that the stalled 1,000-event batch and a recent
+10,000-event batch still exceed the unchanged 15-second statement timeout, even
+with the corrected connection settings. The recovery patch is therefore not
+qualified for a full replay and has not been deployed. No target usage replay,
+runtime configuration change, or service restart was performed. The next
+implementation needs to reduce repeated installation/day reads across batches
+while preserving late arrivals, terminal precedence and exact resumability.
+That broader batching change belongs in `api/_lib/customer-usage.ts`, the guarded
+usage operators and their PostgreSQL/checkpoint tests; it must be qualified
+before deployment or replay. The index remains valid and available for that
+work. The Git reconciliation itself is complete.
+
+The collector schema remains owned by the portfolio service at
+`/srv/sidestream/alexg-backend`. The separate source index is defined in
+`ops/telemetry/customer-usage-install-time-index.sql`. Apply it only after
+attesting the telemetry source and preserving its schema, outside a transaction,
+with bounded lock/statement timeouts. A failed concurrent build may leave an
+invalid index; inspect validity before retrying and never assume that an existing
+name proves the correct definition. Rollback can remove only this newly added
+index after checking that no other operation depends on it. The normal telemetry
+reader remains read-only. Source index creation is not reporting recovery.
+
+The replay must use a protected, source/target-bound checkpoint and the existing
+operator confirmations. Preserve target state before apply, check one bounded
+batch first, and verify that the ordinary daily sync completes after catch-up.
+Do not publish recovered conversion metrics until that verification succeeds.
+
 ## Verified findings
 
 Read-only checks used the deployed Website API and its existing production
@@ -67,7 +128,7 @@ idempotency, crash recovery, equal timestamps, overlap, UTC windows, terminal
 precedence, privacy, and read-only telemetry access. Pure usage and replay
 operator tests also pass.
 
-## Remaining recovery work
+## Original recovery findings from November 25
 
 The next aggregate query also times out independently of the timestamp bug.
 Production has roughly 25.7 million telemetry rows. Its original batch plan

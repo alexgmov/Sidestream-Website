@@ -216,7 +216,9 @@ export function buildTelemetryPoolOptions(connectionString: string) {
     idleTimeoutMillis: 10_000,
     query_timeout: 15_000,
     statement_timeout: 15_000,
-    options: "-c default_transaction_read_only=on",
+    // Keep this bounded aggregate reader independent of role-wide planner
+    // overrides. Disabling sorts can trigger expensive JIT for tiny batches.
+    options: "-c default_transaction_read_only=on -c jit=off -c enable_sort=on",
     enableChannelBinding: !local && ["prefer", "require"].includes(channelBinding),
     ssl: local ? false : { rejectUnauthorized: true },
   };
@@ -549,7 +551,7 @@ export async function runCustomerUsageSessionRescan(
   const maxBatches = Math.trunc(boundedNumber(options.maxBatches ?? 100, 1, 10_000));
   const checkpoint = options.checkpoint
     ? {
-        receivedAt: requiredDate(options.checkpoint.receivedAt, "rescan checkpoint"),
+        receivedAt: preciseUtcTimestamp(options.checkpoint.receivedAt, "rescan checkpoint"),
         telemetryEventId: requiredString(
           options.checkpoint.telemetryEventId,
           "rescan checkpoint telemetry_event_id",
@@ -1118,63 +1120,88 @@ function buildSourceAggregateSql(schema: string) {
           nullif(event.data_points #>> '{details,speculative_download_id}', '')
         )
       end as speculative_download_id,
-      case event.schema_version
-        when '0.2.0' then coalesce(
-          nullif(event.payload ->> 'download_trigger', ''),
-          nullif(event.payload ->> 'interaction_trigger', ''),
-          nullif(event.data_points #>> '{details,downloadTrigger}', ''),
-          nullif(event.data_points #>> '{details,download_trigger}', ''),
-          nullif(event.data_points #>> '{details,interactionTrigger}', ''),
-          nullif(event.data_points #>> '{details,interaction_trigger}', '')
-        )
+      -- Decode outcome payloads only for the event types that consume them.
+      -- Other rows still contribute their original installation/day coverage.
+      case when event.event_name = 'download_requested' then
+        case event.schema_version
+          when '0.2.0' then coalesce(
+            nullif(event.payload ->> 'download_trigger', ''),
+            nullif(event.payload ->> 'interaction_trigger', ''),
+            nullif(event.data_points #>> '{details,downloadTrigger}', ''),
+            nullif(event.data_points #>> '{details,download_trigger}', ''),
+            nullif(event.data_points #>> '{details,interactionTrigger}', ''),
+            nullif(event.data_points #>> '{details,interaction_trigger}', '')
+          )
+        end
       end as download_trigger,
-      case event.schema_version
-        when '0.2.0' then case
-          when event.payload ->> 'file_delivered' in ('true', 'false')
-            then (event.payload ->> 'file_delivered')::boolean
-          when event.data_points #>> '{details,fileDelivered}' in ('true', 'false')
-            then (event.data_points #>> '{details,fileDelivered}')::boolean
-          when event.data_points #>> '{details,file_delivered}' in ('true', 'false')
-            then (event.data_points #>> '{details,file_delivered}')::boolean
-          else null
+      case when event.event_name = 'download_attempt_finalized' then
+        case event.schema_version
+          when '0.2.0' then case
+            when event.payload ->> 'file_delivered' in ('true', 'false')
+              then (event.payload ->> 'file_delivered')::boolean
+            when event.data_points #>> '{details,fileDelivered}' in ('true', 'false')
+              then (event.data_points #>> '{details,fileDelivered}')::boolean
+            when event.data_points #>> '{details,file_delivered}' in ('true', 'false')
+              then (event.data_points #>> '{details,file_delivered}')::boolean
+            else null
+          end
         end
       end as file_delivered,
-      case event.schema_version
-        when '0.2.0' then coalesce(
-          nullif(event.payload ->> 'user_outcome', ''),
-          nullif(event.data_points #>> '{details,userOutcome}', ''),
-          nullif(event.data_points #>> '{details,user_outcome}', '')
-        )
+      case when event.event_name = 'download_attempt_finalized' then
+        case event.schema_version
+          when '0.2.0' then coalesce(
+            nullif(event.payload ->> 'user_outcome', ''),
+            nullif(event.data_points #>> '{details,userOutcome}', ''),
+            nullif(event.data_points #>> '{details,user_outcome}', '')
+          )
+        end
       end as user_outcome,
-      case event.schema_version
-        when '0.2.0' then coalesce(
-          nullif(event.payload ->> 'failure_stage', ''),
-          nullif(event.data_points #>> '{details,failureStage}', ''),
-          nullif(event.data_points #>> '{details,failure_stage}', '')
-        )
+      case when event.event_name = 'download_attempt_finalized' then
+        case event.schema_version
+          when '0.2.0' then coalesce(
+            nullif(event.payload ->> 'failure_stage', ''),
+            nullif(event.data_points #>> '{details,failureStage}', ''),
+            nullif(event.data_points #>> '{details,failure_stage}', '')
+          )
+        end
       end as failure_stage,
-      case event.schema_version
-        when '0.2.0' then coalesce(
-          nullif(event.payload ->> 'failure_phase', ''),
-          nullif(event.data_points #>> '{details,failurePhase}', ''),
-          nullif(event.data_points #>> '{details,failure_phase}', '')
-        )
+      case when event.event_name = 'download_attempt_finalized' then
+        case event.schema_version
+          when '0.2.0' then coalesce(
+            nullif(event.payload ->> 'failure_phase', ''),
+            nullif(event.data_points #>> '{details,failurePhase}', ''),
+            nullif(event.data_points #>> '{details,failure_phase}', '')
+          )
+        end
       end as failure_phase,
-      case event.schema_version
-        when '0.2.0' then coalesce(
-          nullif(event.payload ->> 'import_result', ''),
-          nullif(event.data_points #>> '{details,importResult}', ''),
-          nullif(event.data_points #>> '{details,import_result}', '')
-        )
+      case when event.event_name = 'download_attempt_finalized' then
+        case event.schema_version
+          when '0.2.0' then coalesce(
+            nullif(event.payload ->> 'import_result', ''),
+            nullif(event.data_points #>> '{details,importResult}', ''),
+            nullif(event.data_points #>> '{details,import_result}', '')
+          )
+        end
       end as import_result,
-      case event.schema_version
-        when '0.2.0' then coalesce(
-          nullif(event.data_points #>> '{runtime,osPlatform}', ''),
-          nullif(event.data_points #>> '{runtime,os_platform}', '')
-        )
+      case when event.event_name = 'session_started' then
+        case event.schema_version
+          when '0.2.0' then coalesce(
+            nullif(event.data_points #>> '{runtime,osPlatform}', ''),
+            nullif(event.data_points #>> '{runtime,os_platform}', '')
+          )
+        end
       end as os_platform
     from ${schema}.${CUSTOMER_USAGE_SOURCE_TABLE} event
     where event.schema_version = any($5::text[])
+      -- Redundant bounds expose the existing per-install +/- two UTC-day
+      -- contract to the installation/time index. The exact EXISTS stays below.
+      and event.install_id_hash = any(array(select distinct install_id_hash from touched))
+      and event.occurred_at >= (
+        (select min(activity_day) - 2 from touched)::timestamp at time zone 'UTC'
+      )
+      and event.occurred_at < (
+        (select max(activity_day) + 3 from touched)::timestamp at time zone 'UTC'
+      )
       and coalesce(nullif(event.build_channel, ''), 'production') = any($6::text[])
       and (event.received_at, event.telemetry_event_id) <= ($3::timestamptz, $4::text)
       and event.install_id_hash ~ '^[0-9a-f]{64}$'

@@ -315,7 +315,8 @@ test("connected fingerprints bind operation and namespace while remote pools aut
     { readOnly: true },
   );
   assert.deepEqual(remote.ssl, { rejectUnauthorized: true });
-  assert.equal(remote.options, "-c default_transaction_read_only=on");
+  assert.equal(remote.options,
+    "-c default_transaction_read_only=on -c jit=off -c enable_sort=on");
   assert.throws(
     () => authenticatedPostgresPoolOptions(
       "postgres://private:secret@db.example.com/sidestream?sslmode=disable",

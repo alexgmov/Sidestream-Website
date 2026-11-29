@@ -178,7 +178,8 @@ test("committed batches checkpoint for resume and replay remains idempotent", as
   assert.equal(report.checkpointWrites, 3);
   assert.equal(checkpoints.at(-1).complete, true);
   assert.equal(checkpoints.at(-1).next.telemetryEventId, "event-100");
-  assert.equal(pools[1].options.options, "-c default_transaction_read_only=on");
+  assert.equal(pools[1].options.options,
+    "-c default_transaction_read_only=on -c jit=off -c enable_sort=on");
 
   const completed = await runCustomerUsageRescanOperator({
     options,
