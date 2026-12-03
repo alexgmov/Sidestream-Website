@@ -1,0 +1,23 @@
+{
+  "premiere": {
+    "asset": "assets/brand-premiere-pro-official.svg",
+    "source": "https://www.adobe.com/cc-shared/assets/img/product-icons/svg/premiere-pro.svg",
+    "format": "unmodified official SVG",
+    "sha256": "bb8a26c488d8ea444e88878b83faf35d7f7760ecff0a11410270e641b2b905ea"
+  },
+  "youtube": {
+    "asset": "assets/brand-youtube-official.png",
+    "source": "https://brand.youtube/youtube-icon/",
+    "download": "https://www.gstatic.com/marketing-cms/78/29/3e68a1414bb28d0b7e47b44c3c91/youtube-icon.zip",
+    "member": "YouTube_Icon/Digital/01 Red/yt_icon_red_digital.png",
+    "format": "unmodified official transparent PNG",
+    "visibleBounds": [
+      214,
+      248,
+      827,
+      579
+    ],
+    "sha256": "1027b1b0517727adb9697155a270744381c3ce9b047b1c8bd8a9389dc7d07a83"
+  },
+  "reference": "User screenshot, November 27, 2026 at 12.58.11 AM"
+}

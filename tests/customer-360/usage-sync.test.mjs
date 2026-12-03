@@ -317,6 +317,18 @@ test("connected fingerprints bind operation and namespace while remote pools aut
   assert.deepEqual(remote.ssl, { rejectUnauthorized: true });
   assert.equal(remote.options,
     "-c default_transaction_read_only=on -c jit=off -c enable_sort=on");
+  for (const makeOptions of [
+    buildTelemetryPoolOptions,
+    (url) => authenticatedPostgresPoolOptions(url, { readOnly: true }),
+  ]) {
+    const inherited = "-c application_name=fixture -c jit=on -c default_transaction_read_only=off";
+    const configured = makeOptions(
+      `postgres://reader:secret@localhost/disposable?options=${encodeURIComponent(inherited)}`,
+    );
+    assert.equal(new URL(configured.connectionString).searchParams.has("options"), false);
+    assert.equal(configured.options,
+      `${inherited} -c default_transaction_read_only=on -c jit=off -c enable_sort=on`);
+  }
   assert.throws(
     () => authenticatedPostgresPoolOptions(
       "postgres://private:secret@db.example.com/sidestream?sslmode=disable",

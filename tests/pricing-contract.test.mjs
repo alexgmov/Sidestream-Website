@@ -63,12 +63,12 @@ test("a hypothetical global change makes every generated public surface fail the
   const results = await getPricingSurfaceResults(hypothetical);
   assert.deepEqual(
     results.filter((result) => result.actual !== result.expected).map((result) => result.path),
-    ["index.html", "upgrade.html", "public/llms.txt"],
+    ["index.html", "templates/paid-landing-base.html", "upgrade.html", "public/llms.txt"],
   );
   assert.match(results[0].expected, /\$12\.99/);
   assert.match(results[0].expected, /"price": "12\.99"/);
-  assert.match(results[1].expected, /data-upgrade-price="unlimited_one_time">\$12\.99/);
-  assert.match(results[2].expected, /Sidestream Unlimited as a \$12\.99 one-time paid upgrade/);
+  assert.match(results[2].expected, /data-upgrade-price="unlimited_one_time">\$12\.99/);
+  assert.match(results[3].expected, /Sidestream Unlimited as a \$12\.99 one-time paid upgrade/);
 });
 
 test("monthly price drift is detected on the homepage, chooser, and crawler summary", async () => {
@@ -77,7 +77,7 @@ test("monthly price drift is detected on the homepage, chooser, and crawler summ
   });
   assert.deepEqual(
     results.filter((result) => result.actual !== result.expected).map((result) => result.path),
-    ["index.html", "upgrade.html", "public/llms.txt"],
+    ["index.html", "templates/paid-landing-base.html", "upgrade.html", "public/llms.txt"],
   );
   assert.match(results[0].expected, /data-pro-monthly-price>\$12\.99/);
   const metadata = JSON.parse(results[0].expected.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -89,6 +89,6 @@ test("monthly price drift is detected on the homepage, chooser, and crawler summ
     assert.equal(offer.priceSpecification.price, "12.99");
     assert.equal(offer.priceSpecification.billingDuration, "P1M");
   }
-  assert.match(results[1].expected, /data-upgrade-price="pro_monthly">\$12\.99/);
-  assert.match(results[2].expected, /Pro at \$12\.99\/month/);
+  assert.match(results[2].expected, /data-upgrade-price="pro_monthly">\$12\.99/);
+  assert.match(results[3].expected, /Pro at \$12\.99\/month/);
 });

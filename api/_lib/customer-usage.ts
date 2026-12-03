@@ -209,6 +209,13 @@ export function buildTelemetryPoolOptions(connectionString: string) {
     url.searchParams.delete("sslmode");
   }
   url.searchParams.delete("channel_binding");
+  // pg gives URL options precedence over the Pool options field. Preserve
+  // caller settings, but apply the reader's invariants last in one field.
+  const startupOptions = [
+    url.searchParams.get("options"),
+    "-c default_transaction_read_only=on -c jit=off -c enable_sort=on",
+  ].filter(Boolean).join(" ");
+  url.searchParams.delete("options");
   return {
     connectionString: url.toString(),
     max: 1,
@@ -218,7 +225,7 @@ export function buildTelemetryPoolOptions(connectionString: string) {
     statement_timeout: 15_000,
     // Keep this bounded aggregate reader independent of role-wide planner
     // overrides. Disabling sorts can trigger expensive JIT for tiny batches.
-    options: "-c default_transaction_read_only=on -c jit=off -c enable_sort=on",
+    options: startupOptions,
     enableChannelBinding: !local && ["prefer", "require"].includes(channelBinding),
     ssl: local ? false : { rejectUnauthorized: true },
   };

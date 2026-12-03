@@ -18,6 +18,8 @@ const ROOT_POSTGRES_ONLY_TESTS = new Set([
   "ugc-report-postgres.test.mjs",
   "download-friend-rewards-postgres.test.mjs",
   "meta-roas-report-postgres.test.mjs",
+  "mcp-postgres.test.mjs",
+  "migration-selection-postgres.test.mjs",
   "pre-upgrade-downloads-postgres.test.mjs",
   "purchase-attribution-postgres.test.mjs",
   "paid-initial-authorization-postgres.test.mjs",

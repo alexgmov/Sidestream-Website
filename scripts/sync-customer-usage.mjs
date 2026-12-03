@@ -136,10 +136,18 @@ export function parseCustomerUsageSyncArgs(argv) {
 export function authenticatedPostgresPoolOptions(connectionString, { readOnly = false } = {}) {
   try {
     const options = authenticatedOperatorPoolOptions(connectionString, { readOnly });
-    return readOnly ? {
+    if (!readOnly) return options;
+    const url = new URL(options.connectionString);
+    const startupOptions = [
+      url.searchParams.get("options"),
+      `${options.options} -c jit=off -c enable_sort=on`,
+    ].filter(Boolean).join(" ");
+    url.searchParams.delete("options");
+    return {
       ...options,
-      options: `${options.options} -c jit=off -c enable_sort=on`,
-    } : options;
+      connectionString: url.toString(),
+      options: startupOptions,
+    };
   } catch (error) {
     if (error instanceof Customer360OperatorGuardError) {
       throw new CustomerUsageOperatorError(error.message);

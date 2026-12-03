@@ -19,8 +19,8 @@ function pricingSurfaces(offer) {
   const monthlyDisplay = formatOfferPrice(monthlyOffer);
   const monthlyDecimal = formatOfferDecimal(monthlyOffer);
   return [
-  {
-    path: "index.html",
+  ...["index.html", "templates/paid-landing-base.html"].map((path) => ({
+    path,
     transform(source) {
       let output = source.replace(
         /("name": "Sidestream Unlimited",\s*"price": ")[^"]+("[\s\S]*?"priceSpecification": \{\s*"@type": "UnitPriceSpecification",\s*"price": ")[^"]+("\s*,\s*"priceCurrency": "USD")/g,
@@ -42,7 +42,7 @@ function pricingSurfaces(offer) {
           (_match, beforePrice, afterPrice) => `${beforePrice}${monthlyDisplay}${afterPrice}`,
         );
     },
-  },
+  })),
   {
     path: "upgrade.html",
     transform(source) {
