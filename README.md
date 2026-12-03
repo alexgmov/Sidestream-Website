@@ -13,6 +13,8 @@ The paid-ad generator reads `templates/paid-landing-base.html`; its existing
 layout and purchase behavior are preserved while pricing still synchronizes.
 The last workflow card clips its contents and has no outside shadow, keeping the
 transition above Pricing clean. There is no theme switch or savings calculator.
+The desktop hero keeps 48–80px of responsive space below its Download free button
+before the next section; mobile retains its compact first-screen spacing.
 
 At 900px and below the header is plain text, the demo crops around the Premiere
 corner/player/download dock and follows the cursor into the timeline. The email
