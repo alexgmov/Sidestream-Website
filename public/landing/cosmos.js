@@ -10,7 +10,6 @@
   const grid = $('#results-grid');
   const status = $('#search-status');
   const dialog = $('#setup-dialog');
-  let userPaused = false;
   let heroVisible = true;
   let suggestionTimer;
   let suggestionIndex = 0;
@@ -76,12 +75,8 @@
   sizeOrbit();
 
   function syncMotion() {
-    const paused = reducedMotion.matches || userPaused || !heroVisible || document.hidden || dialog.open;
+    const paused = reducedMotion.matches || !heroVisible || document.hidden || dialog.open;
     hero.dataset.paused = String(paused);
-    $('#motion-toggle').setAttribute('aria-pressed', String(userPaused || reducedMotion.matches));
-    $('#motion-toggle').setAttribute('aria-label', userPaused ? 'Resume background animation' : 'Pause background animation');
-    $('#motion-toggle').textContent = reducedMotion.matches ? 'Motion reduced' : userPaused ? '▷ Resume motion' : 'Ⅱ Pause motion';
-    $('#motion-toggle').disabled = reducedMotion.matches;
     cancelAnimationFrame(orbitFrame);
     lastFrame = 0;
     if (!paused) orbitFrame = requestAnimationFrame(animateOrbit);
@@ -93,7 +88,6 @@
       queryInput.placeholder = `Search for ${examples[suggestionIndex]}`;
     }, 4200);
   }
-  $('#motion-toggle').addEventListener('click', () => { userPaused = !userPaused; syncMotion(); });
   reducedMotion.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
   new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncMotion(); }, { threshold: .05 }).observe(hero);
@@ -227,6 +221,8 @@
     $('#install-instructions').replaceChildren(...installInstructions[value].map(instruction => element('li', '', instruction)));
   }
   function setStep(step) {
+    dialog.dataset.step = String(step);
+    if (step !== 2) $('#setup-video').pause();
     $$('.setup-step').forEach(panel => { panel.hidden = Number(panel.dataset.step) !== step; });
     $$('[data-progress]').forEach(item => {
       if (Number(item.dataset.progress) === step) item.setAttribute('aria-current', 'step');
@@ -246,6 +242,9 @@
     }
   }
   function openSetup(video = null) {
+    const setupVideo = $('#setup-video');
+    setupVideo.pause();
+    if (setupVideo.readyState > 0) setupVideo.currentTime = 0;
     selectedVideo = video;
     $('#selected-video').hidden = !video;
     $('#copy-video-link').hidden = !video;
@@ -270,7 +269,8 @@
   $('#installer-download').rel = 'noopener';
   $('.dialog-close').addEventListener('click', () => dialog.close());
   $('#finish-setup').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', syncMotion);
+  dialog.addEventListener('close', () => { $('#setup-video').pause(); syncMotion(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) $('#setup-video').pause(); });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
@@ -293,16 +293,11 @@
 
   const demo = $('#demo-video');
   let demoVisible = false;
-  let demoChoice = null;
   function syncDemo() {
-    if (demoVisible && !document.hidden && (demoChoice ?? !reducedMotion.matches)) demo.play().catch(() => {});
+    if (demoVisible && !document.hidden && !reducedMotion.matches) demo.play().catch(() => {});
     else demo.pause();
   }
-  function demoLabel() { $('#demo-toggle').textContent = demo.paused ? 'Play demo' : 'Pause demo'; $('#demo-toggle').setAttribute('aria-label', demo.paused ? 'Play demo' : 'Pause demo'); }
   new IntersectionObserver(([entry]) => { demoVisible = entry.isIntersecting; syncDemo(); }, { threshold: .2 }).observe(demo);
-  $('#demo-toggle').addEventListener('click', () => { demoChoice = demo.paused; syncDemo(); });
-  demo.addEventListener('play', demoLabel);
-  demo.addEventListener('pause', demoLabel);
   reducedMotion.addEventListener('change', syncDemo);
   document.addEventListener('visibilitychange', syncDemo);
 

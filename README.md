@@ -11,6 +11,10 @@ The four connected workflow cards, sticky step navigation, and Free/Pro/Unlimite
 pricing presentation are retained. The preview reuses `landing/app.js` for step
 highlighting; its original demo/account controllers safely skip absent elements.
 The production homepage does not load the preview files.
+The hero shows only the official Premiere Pro + YouTube logos, 48px tall
+(40px on narrow phones). The hero footer, demo eyebrow and playback button are
+omitted; background motion and demo playback still honor reduced-motion settings
+and pause when offscreen or in a background tab.
 
 Run `node scripts/serve-cosmos-preview.mjs` and open
 `http://localhost:5184/cosmos.html` for the complete interactive preview.
@@ -21,6 +25,13 @@ and keeps a small five-minute in-memory cache. Search results open a three-step
 Mac/Windows installation guide; installer links use the existing production
 download route, and the selected video URL can be copied into the Premiere panel.
 Installation completion is user-confirmed, not detected by the website.
+The last step includes the on-demand, captioned-on-screen 15-second
+`cosmos-setup-guide.mp4`: an illustrated Window → Extensions → Sidestream menu
+sequence followed by the existing real panel demo. It is not an installer recording.
+Its native player pauses on step changes, closing setup and backgrounding the tab.
+Regenerate the MP4/poster with `python scripts/render-cosmos-setup-video.py`
+(local Pillow, ffmpeg and macOS Arial fonts required). The separate preview
+also includes Higgsfield in the trusted-by row.
 
 This search endpoint exists only in the local preview server. Publishing the
 static page alone does not publish search; a hosted search service and its own
