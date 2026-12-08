@@ -2,6 +2,36 @@
 
 ## Product Overview
 
+### Separate Cosmos-inspired preview (December 8, 2026)
+
+`public/cosmos.html` is an unlinked, noindex design preview at `/cosmos.html`.
+It uses its own `public/landing/cosmos.css` and `cosmos.js`, reusing existing
+product media and the current homepage's workflow, pricing and FAQ information.
+The four connected workflow cards, sticky step navigation, and Free/Pro/Unlimited
+pricing presentation are retained. The preview reuses `landing/app.js` for step
+highlighting; its original demo/account controllers safely skip absent elements.
+The production homepage does not load the preview files.
+
+Run `node scripts/serve-cosmos-preview.mjs` and open
+`http://localhost:5184/cosmos.html` for the complete interactive preview.
+The loopback-only server requires `yt-dlp` on PATH and provides metadata-only
+YouTube search at `/api/preview/youtube-search?q=...`. It ignores yt-dlp config,
+does not use browser cookies or download video files, limits concurrent searches,
+and keeps a small five-minute in-memory cache. Search results open a three-step
+Mac/Windows installation guide; installer links use the existing production
+download route, and the selected video URL can be copied into the Premiere panel.
+Installation completion is user-confirmed, not detected by the website.
+
+This search endpoint exists only in the local preview server. Publishing the
+static page alone does not publish search; a hosted search service and its own
+capacity/abuse controls must be implemented before a production release.
+No preview links are added to the homepage or sitemap. The hero uses three
+concentric circles of video thumbnails with continuous rotation, scroll-linked
+rotation/expansion and a natural scene exit. Motion pauses offscreen, in background
+tabs and during setup, and respects reduced-motion preferences.
+Check real searches, empty/error states, selected-video continuity through all
+setup steps, Mac/Windows links, keyboard dismissal and desktop/mobile layouts.
+
 ### Daylight homepage design — December 2, 2026
 
 The canonical `/` homepage uses the approved painted daylight background and
