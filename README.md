@@ -14,7 +14,14 @@ The production homepage does not load the preview files.
 The hero shows only the official Premiere Pro + YouTube logos, 48px tall
 (40px on narrow phones). The hero footer, demo eyebrow and playback button are
 omitted; background motion and demo playback still honor reduced-motion settings
-and pause when offscreen or in a background tab.
+and pause when offscreen or in a background tab. The orbit thumbnails are about
+15% larger; the persistent header is the only floating download CTA. The preview
+uses a warm off-black background with matching dark surfaces and light text.
+The Sidestream wordmark has no “s” icon. An account control stays in the header
+at every width and opens an optional dialog linking to the existing production
+Google/account route. Opening the page, searching, and Free onboarding never
+open sign-in automatically. Paid plans retain their explicit, server-owned
+Google → Checkout flow; no authentication or checkout logic is changed.
 
 Run `node scripts/serve-cosmos-preview.mjs` and open
 `http://localhost:5184/cosmos.html` for the complete interactive preview.
@@ -27,8 +34,11 @@ download route, and the selected video URL can be copied into the Premiere panel
 Installation completion is user-confirmed, not detected by the website.
 The last step includes the on-demand, captioned-on-screen 15-second
 `cosmos-setup-guide.mp4`: an illustrated Window → Extensions → Sidestream menu
-sequence followed by the existing real panel demo. It is not an installer recording.
-Its native player pauses on step changes, closing setup and backgrounding the tab.
+sequence followed by the existing real panel demo. A replacement with a real
+Window → Extensions → Sidestream screen recording is still pending.
+Its muted player autoplays and loops when the final setup step opens, pauses on
+step changes/close/backgrounding, and resumes when the tab returns. Reduced motion
+disables autoplay and exposes native controls; blocked autoplay also reveals controls.
 Regenerate the MP4/poster with `python scripts/render-cosmos-setup-video.py`
 (local Pillow, ffmpeg and macOS Arial fonts required). The separate preview
 also includes Higgsfield in the trusted-by row.
@@ -42,6 +52,15 @@ rotation/expansion and a natural scene exit. Motion pauses offscreen, in backgro
 tabs and during setup, and respects reduced-motion preferences.
 Check real searches, empty/error states, selected-video continuity through all
 setup steps, Mac/Windows links, keyboard dismissal and desktop/mobile layouts.
+December 8 checks: a new anonymous loopback-origin browser tab loaded without an
+account prompt; real search, selected-video copy, Mac/Windows instructions, Free
+entry points, optional account dialog, GIF-style playback and mobile overflow
+checks passed. The existing homepage/mobile suites (15), checkout contract (5)
+and entitlement suites (32) passed. Cookie-free production requests returned
+200 for the homepage/installer metadata and direct download redirects for both
+platforms; paid entries preserved the chosen plan through the Google redirect.
+Full Google sign-in/payment completion and additional browser engines were not
+exercised. The preview remains local and is not deployed.
 
 ### Daylight homepage design — December 2, 2026
 

@@ -10,6 +10,10 @@
   const grid = $('#results-grid');
   const status = $('#search-status');
   const dialog = $('#setup-dialog');
+  const setupVideo = $('#setup-video');
+  const accountDialog = $('#account-dialog');
+  const accountToggle = $('#account-toggle');
+  let setupPlaybackBlocked = false;
   let heroVisible = true;
   let suggestionTimer;
   let suggestionIndex = 0;
@@ -55,7 +59,7 @@
     orbitRadius = compactOrbit ? Math.max(350, box.height * .48) : Math.min(box.width * .49, box.height * .69);
     orbitSize = compactOrbit ? .72 : Math.min(1.15, Math.max(.7, box.width / 1440));
     orbitCards.forEach(({ node, ring }) => {
-      node.style.setProperty('--w', `${[65, 98, 135][ring] * orbitSize}px`);
+      node.style.setProperty('--w', `${[75, 113, 155][ring] * orbitSize}px`);
     });
     readOrbitScroll();
     paintOrbit();
@@ -75,7 +79,7 @@
   sizeOrbit();
 
   function syncMotion() {
-    const paused = reducedMotion.matches || !heroVisible || document.hidden || dialog.open;
+    const paused = reducedMotion.matches || !heroVisible || document.hidden || dialog.open || accountDialog.open;
     hero.dataset.paused = String(paused);
     cancelAnimationFrame(orbitFrame);
     lastFrame = 0;
@@ -220,9 +224,22 @@
     download.textContent = `Download for ${value === 'windows' ? 'Windows' : 'Mac'} ↓`;
     $('#install-instructions').replaceChildren(...installInstructions[value].map(instruction => element('li', '', instruction)));
   }
+  function syncSetupVideo() {
+    const active = dialog.open && dialog.dataset.step === '2' && !document.hidden;
+    setupVideo.muted = true;
+    setupVideo.controls = reducedMotion.matches || setupPlaybackBlocked;
+    if (!active || reducedMotion.matches) { setupVideo.pause(); return; }
+    setupVideo.play().catch(() => {
+      if (dialog.open && dialog.dataset.step === '2' && !document.hidden) {
+        setupPlaybackBlocked = true;
+        setupVideo.controls = true;
+      }
+    });
+  }
+  reducedMotion.addEventListener('change', syncSetupVideo);
+
   function setStep(step) {
     dialog.dataset.step = String(step);
-    if (step !== 2) $('#setup-video').pause();
     $$('.setup-step').forEach(panel => { panel.hidden = Number(panel.dataset.step) !== step; });
     $$('[data-progress]').forEach(item => {
       if (Number(item.dataset.progress) === step) item.setAttribute('aria-current', 'step');
@@ -235,6 +252,7 @@
     $$('.setup-step>p').forEach(paragraph => { if (paragraph.id === 'setup-description') paragraph.removeAttribute('id'); });
     active.querySelector('p').id = 'setup-description';
     dialog.scrollTop = 0;
+    syncSetupVideo();
     if (dialog.open) {
       const heading = active.querySelector('h2');
       heading.tabIndex = -1;
@@ -242,7 +260,7 @@
     }
   }
   function openSetup(video = null) {
-    const setupVideo = $('#setup-video');
+    setupPlaybackBlocked = false;
     setupVideo.pause();
     if (setupVideo.readyState > 0) setupVideo.currentTime = 0;
     selectedVideo = video;
@@ -267,10 +285,10 @@
   $('#installer-download').addEventListener('click', () => { setTimeout(() => setStep(1), 250); });
   $('#installer-download').target = '_blank';
   $('#installer-download').rel = 'noopener';
-  $('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
   $('#finish-setup').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => { $('#setup-video').pause(); syncMotion(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) $('#setup-video').pause(); });
+  dialog.addEventListener('close', () => { setupVideo.pause(); syncMotion(); });
+  document.addEventListener('visibilitychange', syncSetupVideo);
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
@@ -291,6 +309,15 @@
     }
   });
 
+  accountToggle.addEventListener('click', () => { accountDialog.showModal(); syncMotion(); });
+  accountDialog.querySelector('.dialog-close').addEventListener('click', () => accountDialog.close());
+  accountDialog.addEventListener('close', () => { accountToggle.focus({ preventScroll: true }); syncMotion(); });
+  accountDialog.addEventListener('click', event => {
+    if (event.target !== accountDialog) return;
+    const bounds = accountDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) accountDialog.close();
+  });
+
   const demo = $('#demo-video');
   let demoVisible = false;
   function syncDemo() {
@@ -301,6 +328,4 @@
   reducedMotion.addEventListener('change', syncDemo);
   document.addEventListener('visibilitychange', syncDemo);
 
-  const sticky = $('#mobile-sticky');
-  new IntersectionObserver(([entry]) => { sticky.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0; }, { threshold: 0 }).observe($('.hero-actions'));
 })();
