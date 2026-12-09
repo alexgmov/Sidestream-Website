@@ -41,7 +41,12 @@ step changes/close/backgrounding, and resumes when the tab returns. Reduced moti
 disables autoplay and exposes native controls; blocked autoplay also reveals controls.
 Regenerate the MP4/poster with `python scripts/render-cosmos-setup-video.py`
 (local Pillow, ffmpeg and macOS Arial fonts required). The separate preview
-also includes Higgsfield in the trusted-by row.
+also includes Higgsfield in the trusted-by row, using the official navigation
+SVG glyph from [higgsfield.ai](https://higgsfield.ai/) in
+`public/landing/assets/brand-higgsfield.svg` (geometry and masks preserved).
+The search bar is white. All 48 orbit cards use distinct YouTube video IDs and
+were checked for unique decoded thumbnail images. Failed decorative thumbnails
+are hidden instead of repeating a shared fallback image.
 
 This search endpoint exists only in the local preview server. Publishing the
 static page alone does not publish search; a hosted search service and its own

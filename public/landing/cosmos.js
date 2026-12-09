@@ -111,7 +111,10 @@
   function protectImage(img) {
     img.addEventListener('error', () => { img.src = '/landing/assets/panel-demo-reference-poster.jpg'; }, { once: true });
   }
-  $$('.orbit-card img').forEach(protectImage);
+  // Hide unavailable decorative videos instead of repeating one fallback image.
+  $$('.orbit-card img').forEach(img => img.addEventListener('error', () => {
+    img.closest('.orbit-card').hidden = true;
+  }, { once: true }));
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
