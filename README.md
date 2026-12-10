@@ -11,6 +11,7 @@ The four connected workflow cards, sticky step navigation, and Free/Pro/Unlimite
 pricing presentation are retained. The preview reuses `landing/app.js` for step
 highlighting; its original demo/account controllers safely skip absent elements.
 The production homepage does not load the preview files.
+The main Premiere demo is shown without a decorative window titlebar or frame.
 The hero shows only the official Premiere Pro + YouTube logos, 48px tall
 (40px on narrow phones). The hero footer, demo eyebrow and playback button are
 omitted; background motion and demo playback still honor reduced-motion settings
