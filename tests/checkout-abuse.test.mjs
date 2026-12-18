@@ -82,6 +82,8 @@ test("Upgrade authenticates and then redirects the signed-in buyer to Stripe", a
   let allowed = true;
   let selectedCountry = "";
   let selectedPlan;
+  let acquisitionFailure = false;
+  let acceptedHandoffToken = "";
   const authenticationCalls = [];
   const start = await loadInjectedHandler(
     new URL("../api/checkout/start.ts", import.meta.url),
@@ -123,10 +125,11 @@ test("Upgrade authenticates and then redirects the signed-in buyer to Stripe", a
         },
         redirect,
         async resolveRequiredCheckoutAcquisition() {
+          if (acquisitionFailure) throw new Error("Checkout acquisition integrity is not intact.");
           return {
             acquisitionId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
             browserCookieValue: "signed-browser-cookie",
-            acceptedHandoffToken: "",
+            acceptedHandoffToken,
             origin: "browser_cookie",
           };
         },
@@ -162,6 +165,39 @@ test("Upgrade authenticates and then redirects the signed-in buyer to Stripe", a
   assert.equal(intentCalls, 0);
   assert.equal(checkoutCalls, 0);
   assert.equal(authenticationCalls.length, 0);
+
+  acceptedHandoffToken = "verified-delivery-handoff";
+  const handoffEntry = await invokeHandler(start, {
+    url: "/api/checkout/start?handoff=untrusted-query-handoff",
+    headers: { host: "sidestream.test" },
+  });
+  assert.equal(new URL(handoffEntry.response.getHeader("location")).searchParams.get("next"),
+    "/api/checkout/start?handoff=verified-delivery-handoff");
+  acceptedHandoffToken = "";
+
+  acquisitionFailure = true;
+  for (const plan of ["pro_monthly", "unlimited_one_time"]) {
+    const recoveryEntry = await invokeHandler(start, {
+      url: `/api/checkout/start?activation=owner-recovery&plan=${plan}&handoff=untrusted-query-handoff`,
+      headers: { host: "sidestream.test" },
+    });
+    assert.equal(recoveryEntry.response.statusCode, 302);
+    const destination = new URL(recoveryEntry.response.getHeader("location"));
+    assert.equal(destination.pathname, "/api/auth/google/start");
+    assert.equal(destination.searchParams.get("next"),
+      `/api/checkout/start?activation=owner-recovery&plan=${plan}`);
+  }
+  session = accountSession({ active: false });
+  const blockedPurchase = await invokeHandler(start, {
+    url: "/api/checkout/start", headers: { host: "sidestream.test" },
+  });
+  assert.equal(blockedPurchase.response.statusCode, 503);
+  assert.equal(blockedPurchase.response.json.code, "acquisition_unavailable");
+  assert.equal(intentCalls, 0);
+  assert.equal(checkoutCalls, 0);
+  assert.equal(authenticationCalls.length, 0);
+  acquisitionFailure = false;
+  session = null;
 
   const legacyBare = await invokeHandler(start, {
     method: "GET",
@@ -1324,11 +1360,48 @@ async function assertDamagedAcquisitionRecovery(account, databasePool, buyer) {
     session = active === null ? null : accountSession({ accountId: buyer.accountId, active });
     for (const activation of ["", "?activation=existing-owner-restore"]) {
       const result = await invokeHandler(checkout, { url: `/api/checkout/start${activation}`, headers });
-      assert.equal(result.response.statusCode, active ? 302 : 503);
+      assert.equal(result.response.statusCode, active === false ? 503 : 302);
       if (active) {
         const destination = new URL(result.response.getHeader("location"));
         assert.equal(destination.pathname, activation ? "/api/activation/claim" : "/account.html");
         if (activation) assert.equal(destination.searchParams.get("activation"), "existing-owner-restore");
+      } else if (active === null) {
+        const destination = new URL(result.response.getHeader("location"));
+        assert.equal(destination.pathname, "/api/auth/google/start");
+        assert.equal(destination.searchParams.get("next"), `/api/checkout/start${activation}`);
+        assert.equal(result.response.getHeader("set-cookie"), undefined,
+          "sign-in fallback must not replace damaged acquisition evidence");
+
+        const recoveryStart = await invokeHandler(start, {
+          url: `${destination.pathname}${destination.search}`, headers,
+        });
+        assert.equal(recoveryStart.response.statusCode, 302);
+        const recoveryState = new URL(recoveryStart.response.getHeader("location"))
+          .searchParams.get("state");
+        const recoveryCookies = recoveryStart.response.getHeader("set-cookie")
+          .map(value => value.split(";", 1)[0]).join("; ");
+        providerFailure = false;
+        const recoveryCallback = await invokeHandler(callback, {
+          url: `/api/auth/google/callback?state=${recoveryState}&code=verified-fixture`,
+          headers: { ...headers, cookie: `${signedCookie}; ${recoveryCookies}` },
+        });
+        assert.equal(recoveryCallback.response.statusCode, 303);
+        assert.equal(recoveryCallback.response.getHeader("location"), `/api/checkout/start${activation}`);
+        const recoverySessionCookie = recoveryCallback.response.getHeader("set-cookie")
+          .find(value => value.startsWith("sidestream_session=")).split(";", 1)[0];
+        const recoveredSession = await account.getSession({
+          headers: { ...headers, cookie: recoverySessionCookie },
+        });
+        assert.equal(recoveredSession.accountId, buyer.accountId);
+
+        session = accountSession({ accountId: recoveredSession.accountId, active: true });
+        const recoveredOwner = await invokeHandler(checkout, {
+          url: recoveryCallback.response.getHeader("location"), headers,
+        });
+        assert.equal(recoveredOwner.response.statusCode, 302);
+        assert.equal(new URL(recoveredOwner.response.getHeader("location")).pathname,
+          activation ? "/api/activation/claim" : "/account.html");
+        session = null;
       } else assert.equal(result.response.json.code, "acquisition_unavailable");
     }
   }

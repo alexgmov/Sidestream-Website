@@ -64,12 +64,28 @@ export default async function handler(
     return redirect(response, accountUrl.toString(), 302);
   }
 
+  const redirectToSignIn = (acceptedHandoffToken = "") => {
+    const nextUrl = new URL("/api/checkout/start", baseUrl);
+    if (activationKey) nextUrl.searchParams.set("activation", activationKey);
+    if (selectedPlan) nextUrl.searchParams.set("plan", selectedPlan);
+    if (acceptedHandoffToken) nextUrl.searchParams.set("handoff", acceptedHandoffToken);
+    const signInUrl = new URL("/api/auth/google/start", baseUrl);
+    signInUrl.searchParams.set("next", `${nextUrl.pathname}${nextUrl.search}`);
+    return redirect(response, signInUrl.toString(), 302);
+  };
+
   let acquisition;
   try {
     acquisition = await resolveRequiredCheckoutAcquisition(request, response, {
       handoffToken,
     });
   } catch (error) {
+    if (!session) {
+      // Establish identity before deciding whether this is an existing owner's
+      // recovery. New purchases still require intact acquisition after login.
+      console.warn("[sidestream checkout] acquisition resolution skipped before sign-in");
+      return redirectToSignIn();
+    }
     console.error("[sidestream checkout] acquisition resolution failed", error);
     return sendJson(response, 503, {
       error: "Checkout acquisition unavailable",
@@ -78,15 +94,7 @@ export default async function handler(
   }
 
   if (!session) {
-    const nextUrl = new URL("/api/checkout/start", baseUrl);
-    if (activationKey) nextUrl.searchParams.set("activation", activationKey);
-    if (selectedPlan) nextUrl.searchParams.set("plan", selectedPlan);
-    if (acquisition.acceptedHandoffToken) {
-      nextUrl.searchParams.set("handoff", acquisition.acceptedHandoffToken);
-    }
-    const signInUrl = new URL("/api/auth/google/start", baseUrl);
-    signInUrl.searchParams.set("next", `${nextUrl.pathname}${nextUrl.search}`);
-    return redirect(response, signInUrl.toString(), 302);
+    return redirectToSignIn(acquisition.acceptedHandoffToken);
   }
 
   try {

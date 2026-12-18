@@ -168,14 +168,21 @@ values; they do not clear the saved browser attribution or repair historical dat
 resolving purchase attribution, sending them to the account page or the existing
 activation confirmation route. Recovery still requires valid entitlement,
 activation ownership/expiry, same-origin CSRF and explicit device-transfer
-confirmation. Signed-out/Free Checkout, intent creation and fulfillment retain
-the strict acquisition checks in `api/_lib/account.ts`; damaged records still
-block a new purchase. Valid attribution continues through OAuth normally.
+confirmation. A signed-out Upgrade entry whose acquisition cannot be resolved
+continues to Google sign-in with its selected plan and activation preserved.
+Only a verified delivery handoff is forwarded; unresolved handoff input is not.
+After login, existing paid owners recover access before acquisition checks.
+Signed-in Free Checkout, intent creation and fulfillment retain the strict
+acquisition checks in `api/_lib/account.ts`; damaged records still block a new
+purchase. Valid attribution continues through OAuth normally. This recovery
+does not clear cookies, rewrite tracking records, or create a Checkout intent.
 
 Focused routing: `tests/checkout-abuse.test.mjs` uses disposable local PostgreSQL
 and real acquisition/session helpers to cover a signed cookie linked to a damaged
 row, callback completion (including damage during OAuth), ordinary sign-in,
-existing owner recovery, unchanged historical rows and strict Checkout refusal.
+signed-out Upgrade recovery, selected-plan/activation continuity, verified
+handoff continuity, existing owner recovery, unchanged historical rows and
+strict Checkout refusal for signed-in Free accounts.
 `tests/api-baseline.test.mjs` covers authentication and restore security failures;
 `tests/single-device-transfer-flow.test.mjs` covers transfer confirmation.
 
@@ -1734,9 +1741,10 @@ its loopback `/healthz` reports the pushed SHA and reachable database, along wit
 the canonical Vercel `/version.json` and public route behavior. Never print the
 runtime credential file. A frontend build alone does not update this API.
 For this sign-in regression, compare the same valid signed acquisition cookie
-linked to an existing damaged root before/after deployment: Google start must
-redirect successfully while signed-out Checkout remains blocked and the root
-remains unchanged. Keep the diagnostic cookie private. This probe does not prove
+linked to an existing damaged root before/after deployment: Google start and
+signed-out Checkout must redirect to authentication while signed-in Free
+Checkout remains blocked and the root stays unchanged. Keep the diagnostic
+cookie private. This probe does not prove
 that the reporting customer completed Google sign-in or recovered their device.
 
 This folder is a git repository for `git@github.com:alexgmov/Sidestream-Website.git`.

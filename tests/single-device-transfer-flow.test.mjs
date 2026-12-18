@@ -55,9 +55,9 @@ test("Checkout authenticates first and then invokes the locked Stripe worker", a
   const legacyHostGuard = source.indexOf("isLegacyVercelHost(request.headers.host)");
   const canonicalRedirect = source.indexOf("canonicalCheckout", legacyHostGuard);
   const sessionRead = source.indexOf("const session = await getSession(request)");
-  const authRedirect = source.indexOf("/api/auth/google/start", sessionRead);
   const activeOwnerRedirect = source.indexOf("/api/activation/claim", sessionRead);
   const acquisition = source.indexOf("await resolveRequiredCheckoutAcquisition", sessionRead);
+  const authRedirect = source.indexOf("return redirectToSignIn", acquisition);
   const rateLimit = source.indexOf("await consumeRateLimit", activeOwnerRedirect);
   const intent = source.indexOf("await createCheckoutIntent", rateLimit);
   const checkout = source.indexOf("await createOrReuseCheckoutSession", intent);
