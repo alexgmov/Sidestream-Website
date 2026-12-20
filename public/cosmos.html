@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#171817">
 <title>Sidestream · Your next video, already in your edit</title>
 <meta name="description" content="Search, preview, and download YouTube videos inside Premiere Pro. A separate Sidestream design preview.">
-<link rel="stylesheet" href="/landing/cosmos.css"><script defer src="/landing/cosmos.js"></script><script defer src="/landing/app.js"></script>
+<link rel="stylesheet" href="/landing/cosmos.css"><script defer src="/landing/cosmos.js"></script><script defer src="/landing/cosmos-handoff.js"></script><script defer src="/landing/app.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,6 +72,23 @@
 </form>
 <div class="search-suggestions" aria-label="Try a search"><span>Try</span><button data-query="cinematic ocean">cinematic b-roll</button><button data-query="ambient instrumental music">music</button><button data-query="Premiere Pro editing tutorial">tutorials</button></div>
 <div class="hero-actions"><button class="button button-primary hero-download" data-onboard><svg aria-hidden="true"><use href="#download"/></svg>Download free</button><p>10 free downloads. No payment required.</p></div>
+<form id="mobile-download-handoff" class="mobile-download-handoff" aria-labelledby="mobile-download-title" novalidate>
+  <h2 id="mobile-download-title">Get Sidestream on your computer</h2>
+  <div class="mobile-download-options">
+    <div id="mobile-download-handoff-fields" class="mobile-download-fields">
+      <label class="mobile-download-label" for="mobile-download-email">Email address</label>
+      <input id="mobile-download-email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" maxlength="254" placeholder="you@email.com" aria-describedby="mobile-download-status" required>
+      <button class="button button-primary" id="mobile-download-submit" type="submit">Email it to me</button>
+    </div>
+    <button id="mobile-download-copy-link" disabled class="button button-secondary" type="button" aria-controls="mobile-download-link-fields" aria-expanded="false"><span id="mobile-download-share-label">AirDrop link to your computer</span></button>
+    <div id="mobile-download-link-fields" class="mobile-download-fields" hidden>
+      <label class="mobile-download-label" for="mobile-download-link">Your computer download link</label>
+      <input id="mobile-download-link" type="text" readonly inputmode="none" autocomplete="off" spellcheck="false">
+      <button id="mobile-download-copy-ready-link" class="button button-secondary" type="button">Copy link</button>
+    </div>
+  </div>
+  <p id="mobile-download-status" class="mobile-download-status" role="status" aria-live="polite"></p>
+</form>
 </div>
 </section>
 <section id="search-results" class="results-section section-width" aria-labelledby="results-title" hidden tabindex="-1"><div class="results-heading"><div><p class="eyebrow">YOUTUBE, MEET YOUR TIMELINE</p><h2 id="results-title">Search results</h2></div><button id="close-results" class="text-button">Close results <span aria-hidden="true">×</span></button></div><p id="search-status" role="status" aria-live="polite"></p><div id="results-grid" class="results-grid" aria-busy="false"></div><p class="results-footnote">Download with Sidestream inside Premiere Pro. Use videos you own or have permission to use.</p></section>
@@ -157,7 +174,7 @@
   <div class="trust-platforms"><span class="platforms-label">Available on</span><span class="platform-brand"><img src="/landing/assets/brand-apple.svg" width="14" height="17" alt="" loading="lazy" decoding="async">Apple</span><span class="platform-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v9H2Zm11 0h9v9h-9ZM2 13h9v9H2Zm11 0h9v9h-9Z"/></svg>Windows</span></div>
 </section>
 <section class="closing section-width glass"><h2>Download videos.<br><em>Don't use sketchy websites.</em></h2><a class="button button-primary liquid" data-onboard href="https://sidestream.tv/api/download"><svg><use href="#download"/></svg>Download free</a><p>10 free downloads. No payment required.</p></section>
-<footer class="section-width"><a href="#" class="wordmark">Sidestream</a><nav class="footer-links" aria-label="Downloads and account"><a href="https://sidestream.tv/api/download" data-platform-download>Mac</a><a href="https://sidestream.tv/api/download?platform=win32-x64" data-windows-download>Windows</a><a href="https://sidestream.tv/account.html">Account</a></nav></footer>
+<footer class="section-width"><a href="#" class="wordmark">Sidestream</a><nav class="footer-links" aria-label="Downloads and account"><a href="https://sidestream.tv/api/download" data-platform-download data-mobile-handoff>Mac</a><a href="https://sidestream.tv/api/download?platform=win32-x64" data-windows-download data-mobile-handoff>Windows</a><a href="https://sidestream.tv/account.html">Account</a></nav></footer>
 
 </main>
 <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title" aria-describedby="account-description">

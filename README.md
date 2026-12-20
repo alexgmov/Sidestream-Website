@@ -11,6 +11,25 @@ The four connected workflow cards, sticky step navigation, and Free/Pro/Unlimite
 pricing presentation are retained. The preview reuses `landing/app.js` for step
 highlighting; its original demo/account controllers safely skip absent elements.
 The production homepage does not load the preview files.
+
+At 900px and below, the preview shows the same inline email-to-computer form
+and optional share/copy handoff as the current homepage. Mobile Free buttons,
+search-result Download buttons, and footer download links return to that form;
+desktop retains the three-step installer guide. `public/landing/cosmos-handoff.js`
+mirrors the existing homepage controller and calls the same-origin
+`/api/send-download-links`: normalized email, bounded campaign fields, stable
+retry identity, timeout/rate-limit feedback, and the existing signed Mac/Windows
+email links. Native sharing prepares its secure link before the tap and falls
+back to copying or manual selection. This sends installer links, not the selected
+YouTube video. No email, authentication, or payment backend behavior changes.
+
+The loopback preview server remains GET/HEAD-only and does not forward email
+requests to Production. The handoff needs the existing Website API on the same
+origin for real delivery. Local browser verification uses intercepted API
+fixtures, never simulated success in the shipped controller. Checks:
+`node --test tests/cosmos-handoff.test.mjs tests/mobile-computer-link.test.mjs tests/homepage-design.test.mjs`
+and `node --experimental-strip-types --test tests/download-leads.test.mjs tests/send-download-links.test.mjs`,
+then `npm run build`. Native AirDrop still needs an actual iPhone check.
 The main Premiere demo is shown without a decorative window titlebar or frame.
 The hero shows only the official Premiere Pro + YouTube logos, 48px tall
 (40px on narrow phones). The hero footer, demo eyebrow and playback button are

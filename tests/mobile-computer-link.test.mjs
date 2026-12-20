@@ -1,13 +1,20 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import test, { describe } from "node:test";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const start = html.indexOf("      if (mobileDownloadCopyLink &&");
 const end = html.indexOf("    }\n    if (windowsWaitlistForm", start);
 assert.ok(start > 0 && end > start, "Run the actual inline computer-link controller");
-const controller = html.slice(start, end);
+const cosmos = readFileSync(new URL("../public/landing/cosmos-handoff.js", import.meta.url), "utf8");
+const cosmosStart = cosmos.indexOf("      if (mobileDownloadCopyLink &&");
+const cosmosEnd = cosmos.lastIndexOf("    }\n})();");
+assert.ok(cosmosStart > 0 && cosmosEnd > cosmosStart, "Run the actual Cosmos computer-link controller");
+const controllers = [
+  ["Current homepage", html.slice(start, end)],
+  ["Cosmos preview", cosmos.slice(cosmosStart, cosmosEnd)],
+];
 const handoffUrl = "https://sidestream.tv/api/send-download-links?handoff=opaque-test-envelope";
 
 function element() {
@@ -28,6 +35,8 @@ function element() {
   };
 }
 
+for (const [name, controller] of controllers) {
+describe(name, () => {
 function fixture({ share, copy, fetchImpl, mobile = true } = {}) {
   const main = element();
   const fields = element();
@@ -251,3 +260,6 @@ test("desktop loads do not prepare a handoff, entering mobile width prepares onl
   assert.equal(f.shares[0].url, handoffUrl);
   assert.equal(f.fields.hidden, true);
 });
+
+});
+}

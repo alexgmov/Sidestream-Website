@@ -262,7 +262,18 @@
       heading.focus({ preventScroll: true });
     }
   }
+  function focusMobileHandoff() {
+    const form = $('#mobile-download-handoff');
+    if (!matchMedia('(max-width: 900px)').matches || !form) return false;
+    form.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => $('#mobile-download-email').focus({ preventScroll: true }), reducedMotion.matches ? 0 : 350);
+    return true;
+  }
+  $$('[data-mobile-handoff]').forEach(link => link.addEventListener('click', event => {
+    if (focusMobileHandoff()) event.preventDefault();
+  }));
   function openSetup(video = null) {
+    if (focusMobileHandoff()) return;
     setupPlaybackBlocked = false;
     setupVideo.pause();
     if (setupVideo.readyState > 0) setupVideo.currentTime = 0;
