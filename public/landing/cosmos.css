@@ -138,7 +138,7 @@ dialog{border-color:#42483b;box-shadow:0 35px 100px #0007}dialog::backdrop{backg
 .mobile-download-status.is-success{color:#cbd8b6}
 @media(max-width:900px){
   .hero{height:auto;min-height:820px;padding-top:130px;padding-bottom:64px}
-  .hero-actions{display:none}
+  .hero-actions,.search-form,.search-suggestions,#search-results{display:none}
   .mobile-download-handoff{display:block}
 }
 @media(max-width:360px){.mobile-download-handoff{padding:18px}.mobile-download-handoff h2{font-size:20px}}

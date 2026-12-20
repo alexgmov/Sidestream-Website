@@ -13,9 +13,10 @@ highlighting; its original demo/account controllers safely skip absent elements.
 The production homepage does not load the preview files.
 
 At 900px and below, the preview shows the same inline email-to-computer form
-and optional share/copy handoff as the current homepage. Mobile Free buttons,
-search-result Download buttons, and footer download links return to that form;
-desktop retains the three-step installer guide. `public/landing/cosmos-handoff.js`
+and optional share/copy handoff as the current homepage. Search, suggestions,
+and search results are hidden at these widths. Mobile Free buttons and footer
+download links return to the email form; desktop retains search and the
+three-step installer guide. `public/landing/cosmos-handoff.js`
 mirrors the existing homepage controller and calls the same-origin
 `/api/send-download-links`: normalized email, bounded campaign fields, stable
 retry identity, timeout/rate-limit feedback, and the existing signed Mac/Windows
