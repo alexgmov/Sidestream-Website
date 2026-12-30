@@ -1,5 +1,4 @@
-// Cosmos uses the existing homepage handoff contract and server-owned delivery.
-// Keep behavior aligned with index.html and tests/mobile-computer-link.test.mjs.
+// Shared by the production homepage and Cosmos preview. Delivery stays server-owned.
 (() => {
     'use strict';
     const mobileDownloadForm = document.getElementById("mobile-download-handoff");

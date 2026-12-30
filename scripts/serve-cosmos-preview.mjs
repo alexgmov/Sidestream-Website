@@ -2,14 +2,9 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 
-const run = promisify(execFile);
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const port = Number(process.env.COSMOS_PREVIEW_PORT || 5184);
-const cache = new Map();
-let activeSearches = 0;
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.json': 'application/json' };
 
 function json(response, status, body) {
@@ -26,45 +21,10 @@ const server = http.createServer(async (request, response) => {
     return json(response, 405, { error: 'Method not allowed.' });
   }
   if (request.headers['sec-fetch-site'] === 'cross-site') {
-    return json(response, 403, { error: 'Open the preview to search.' });
+    return json(response, 403, { error: 'Open the local preview directly.' });
   }
   const url = new URL(request.url, `http://localhost:${port}`);
-  if (url.pathname === '/api/preview/youtube-search') {
-    const query = (url.searchParams.get('q') || '').trim();
-    if (request.method === 'HEAD') return json(response, 405, { error: 'Use GET.' });
-    if (query.length < 2 || query.length > 120 || /[\x00-\x1f]/.test(query)) {
-      return json(response, 400, { error: 'Enter a search between 2 and 120 characters.' });
-    }
-    const existing = cache.get(query.toLowerCase());
-    if (existing && Date.now() - existing.at < 300_000) return json(response, 200, existing.data);
-    if (activeSearches >= 2) return json(response, 429, { error: 'Another search is finishing. Please try again in a moment.' });
-    activeSearches++;
-    try {
-      // Fixed executable and argument array. No shell, downloads, cookies, or user config.
-      const { stdout } = await run('yt-dlp', [
-        '--ignore-config', '--flat-playlist', '--dump-single-json', '--no-warnings',
-        '--skip-download', '--socket-timeout', '12', '--retries', '1',
-        '--playlist-end', '12', `ytsearch12:${query}`,
-      ], { timeout: 35_000, maxBuffer: 4 * 1024 * 1024 });
-      const playlist = JSON.parse(stdout);
-      const videos = (playlist.entries || []).filter(item => /^[a-zA-Z0-9_-]{11}$/.test(item.id)).slice(0, 12).map(item => ({
-        id: item.id,
-        title: String(item.title || 'YouTube video').slice(0, 300),
-        channel: String(item.channel || item.uploader || 'YouTube').slice(0, 150),
-        duration: Number.isFinite(item.duration) ? item.duration : null,
-        views: Number.isFinite(item.view_count) ? item.view_count : null,
-        thumbnail: `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`,
-        url: `https://www.youtube.com/watch?v=${item.id}`,
-      }));
-      const data = { query, videos };
-      if (cache.size >= 30) cache.delete(cache.keys().next().value);
-      cache.set(query.toLowerCase(), { at: Date.now(), data });
-      json(response, 200, data);
-    } catch {
-      json(response, 502, { error: 'YouTube is taking a little longer. Try again, or use a different search.' });
-    } finally { activeSearches--; }
-    return;
-  }
+
   try {
     const pathname = decodeURIComponent(url.pathname === '/' ? '/cosmos.html' : url.pathname);
     const filename = path.resolve(root, `.${pathname}`);

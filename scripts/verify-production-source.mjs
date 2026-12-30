@@ -158,6 +158,25 @@ export async function readLiveProductionVersion(fetchImpl = fetch) {
   return { gitSha };
 }
 
+export async function verifySourceRef({ head, remoteHead, prePush, git }) {
+  const branch = PRODUCTION_SOURCE.branch;
+  if (!prePush) {
+    if (head !== remoteHead) {
+      throw new Error(`Production deploy requires HEAD ${head} to equal origin/${branch} ${remoteHead}`);
+    }
+    return;
+  }
+  const current = await git(["symbolic-ref", "--short", "HEAD"]);
+  if (current.stdout.trim() !== branch) {
+    throw new Error(`Production pushes must originate on ${branch}`);
+  }
+  const fetched = await git(["rev-parse", `refs/remotes/origin/${branch}`]);
+  if (fetched.stdout.trim() !== remoteHead) {
+    throw new Error(`origin/${branch} changed since the last fetch`);
+  }
+  await git(["merge-base", "--is-ancestor", remoteHead, head]);
+}
+
 export async function verifyProductionSource(
   root = process.cwd(),
   dependencies = {},
@@ -184,11 +203,7 @@ export async function verifyProductionSource(
   if (!remoteHead) {
     throw new Error(`Could not resolve origin/${PRODUCTION_SOURCE.branch}`);
   }
-  if (head !== remoteHead) {
-    throw new Error(
-      `Production deploy requires HEAD ${head} to equal origin/${PRODUCTION_SOURCE.branch} ${remoteHead}`,
-    );
-  }
+  await verifySourceRef({ head, remoteHead, prePush: dependencies.prePush, git });
 
   for (const ancestor of PRODUCTION_SOURCE.requiredAncestors) {
     try {
@@ -267,7 +282,7 @@ export async function verifyProductionSource(
 async function main() {
   if (process.argv.includes("--help")) {
     console.log(
-      "Run with --checkout-only for the source contract, or without flags before a Production deployment.",
+      "Use --checkout-only for the checkout contract, --pre-push before pushing main, or no flags to verify the exact Production source.",
     );
     return;
   }
@@ -280,9 +295,10 @@ async function main() {
     return;
   }
 
-  const result = await verifyProductionSource();
+  const prePush = process.argv.includes("--pre-push");
+  const result = await verifyProductionSource(process.cwd(), { prePush });
   console.log(
-    `PASS: clean ${result.head} equals origin/${result.branch}, targets Vercel project ${result.project}, preserves the checkout contract, and passed ${result.lineageMode} lineage verification${result.productionSha ? ` from ${result.productionSha}` : ""}.`,
+    `PASS: clean ${result.head} ${prePush ? "can fast-forward" : "equals"} origin/${result.branch}, targets Vercel project ${result.project}, preserves the checkout contract, and passed ${result.lineageMode} lineage verification${result.productionSha ? ` from ${result.productionSha}` : ""}.`,
   );
 }
 

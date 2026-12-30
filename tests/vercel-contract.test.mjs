@@ -9,6 +9,7 @@ import {
   assertCheckoutSourceContract,
   PRODUCTION_SOURCE,
   readLiveProductionVersion,
+  verifySourceRef,
   verifyCheckoutContract,
 } from "../scripts/verify-production-source.mjs";
 import {
@@ -34,6 +35,28 @@ const INTERNAL_CRON_PATHS = Object.freeze([
 ]);
 
 const modules = await loadCronModules();
+
+test("only a synchronized main can fast-forward before push, and Production still requires equality", async () => {
+  const remoteHead = "a".repeat(40);
+  const head = "b".repeat(40);
+  const input = {
+    head, remoteHead, prePush: true,
+    git: async (args) => {
+      if (args[0] === "symbolic-ref") return { stdout: "main\n" };
+      if (args[0] === "rev-parse") return { stdout: remoteHead };
+      assert.deepEqual(args, ["merge-base", "--is-ancestor", remoteHead, head]);
+    },
+  };
+  await verifySourceRef(input);
+  await assert.rejects(verifySourceRef({ head, remoteHead }), /to equal origin\/main/);
+  await verifySourceRef({ head, remoteHead: head });
+  await assert.rejects(verifySourceRef({ ...input, git: async () => ({ stdout: "other" }) }), /originate on main/);
+  await assert.rejects(verifySourceRef({ ...input, remoteHead: head }), /changed since/);
+  await assert.rejects(verifySourceRef({ ...input, git: async (args) => {
+    if (args[0] === "merge-base") throw new Error("diverged");
+    return input.git(args);
+  } }), /diverged/);
+});
 
 test("the static Vercel contract includes every protected cron and both release routes", async () => {
   const result = await validateVercelContract();

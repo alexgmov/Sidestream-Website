@@ -3,18 +3,15 @@ import { readFileSync } from "node:fs";
 import test, { describe } from "node:test";
 import vm from "node:vm";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const start = html.indexOf("      if (mobileDownloadCopyLink &&");
-const end = html.indexOf("    }\n    if (windowsWaitlistForm", start);
-assert.ok(start > 0 && end > start, "Run the actual inline computer-link controller");
-const cosmos = readFileSync(new URL("../public/landing/cosmos-handoff.js", import.meta.url), "utf8");
-const cosmosStart = cosmos.indexOf("      if (mobileDownloadCopyLink &&");
-const cosmosEnd = cosmos.lastIndexOf("    }\n})();");
-assert.ok(cosmosStart > 0 && cosmosEnd > cosmosStart, "Run the actual Cosmos computer-link controller");
-const controllers = [
-  ["Current homepage", html.slice(start, end)],
-  ["Cosmos preview", cosmos.slice(cosmosStart, cosmosEnd)],
-];
+const source = readFileSync(new URL("../public/landing/cosmos-handoff.js", import.meta.url), "utf8");
+const start = source.indexOf("      if (mobileDownloadCopyLink &&");
+const end = source.lastIndexOf("    }\n})();");
+assert.ok(start > 0 && end > start, "Run the shared computer-link controller");
+const controller = source.slice(start, end);
+for (const page of ["../index.html", "../public/cosmos.html"]) {
+  const html = readFileSync(new URL(page, import.meta.url), "utf8");
+  assert.match(html, /<script defer src="\/landing\/cosmos-handoff\.js"><\/script>/);
+}
 const handoffUrl = "https://sidestream.tv/api/send-download-links?handoff=opaque-test-envelope";
 
 function element() {
@@ -35,8 +32,7 @@ function element() {
   };
 }
 
-for (const [name, controller] of controllers) {
-describe(name, () => {
+describe("Homepage and preview computer link", () => {
 function fixture({ share, copy, fetchImpl, mobile = true } = {}) {
   const main = element();
   const fields = element();
@@ -262,4 +258,3 @@ test("desktop loads do not prepare a handoff, entering mobile width prepares onl
 });
 
 });
-}

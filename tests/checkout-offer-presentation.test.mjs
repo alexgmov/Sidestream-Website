@@ -202,9 +202,11 @@ test("the landing page renders a global fallback and updates text only", async (
     /data-checkout-offer-price aria-live="polite">\$24\.99<\/span>/,
   );
   assert.match(html, /data-checkout-offer-cadence>one-time<\/span>/);
-  assert.match(html, /data-checkout-offer-annual-term hidden>Renews automatically/);
-  assert.match(html, /\.plan li\[hidden\] \{ display: none; \}/);
-  assert.match(html, /Cancel anytime from your Sidestream account/);
+  assert.match(html, /data-checkout-offer-annual-term hidden>Billed yearly\. Renews automatically\./);
+  const css = await readFile(new URL("../public/landing/cosmos.css", import.meta.url), "utf8");
+  assert.match(css, /\[hidden\]\{display:none!important\}/);
+  assert.match(html, /Renews monthly\. Cancel anytime\./);
+  assert.match(html, /data-checkout-offer-one-time-term>One payment\. No subscription\./);
   assert.match(html, /fetch\("\/api\/checkout\/offer"/);
   assert.match(
     html,

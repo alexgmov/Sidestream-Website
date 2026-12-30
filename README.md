@@ -2,95 +2,44 @@
 
 ## Product Overview
 
-### Separate Cosmos-inspired preview (December 8, 2026)
+### Cosmos homepage
 
-`public/cosmos.html` is an unlinked, noindex design preview at `/cosmos.html`.
-It uses its own `public/landing/cosmos.css` and `cosmos.js`, reusing existing
-product media and the current homepage's workflow, pricing and FAQ information.
-The four connected workflow cards, sticky step navigation, and Free/Pro/Unlimited
-pricing presentation are retained. The preview reuses `landing/app.js` for step
-highlighting; its original demo/account controllers safely skip absent elements.
-The production homepage does not load the preview files.
+`index.html` serves the Cosmos design at `/`. It retains the canonical metadata,
+structured data, Vercel Analytics, UGC arrival, ManyChat visits, and acquisition
+observation. The server selects the regional Unlimited offer via
+`/api/checkout/offer`. Pro stays in USD. Named plan links still enter
+`/api/checkout/start` with only their plan. The paid-ad template remains separate.
 
-At 900px and below, the preview shows the same inline email-to-computer form
-and optional share/copy handoff as the current homepage. Search, suggestions,
-and search results are hidden at these widths. Mobile Free buttons and footer
-download links return to the email form; desktop retains search and the
-three-step installer guide. `public/landing/cosmos-handoff.js`
-mirrors the existing homepage controller and calls the same-origin
-`/api/send-download-links`: normalized email, bounded campaign fields, stable
-retry identity, timeout/rate-limit feedback, and the existing signed Mac/Windows
-email links. Native sharing prepares its secure link before the tap and falls
-back to copying or manual selection. This sends installer links, not the selected
-YouTube video. No email, authentication, or payment backend behavior changes.
+The solid header's Download and Account buttons are both 44px high. The hero
+reads “Download YouTube Videos Inside Premiere Pro”. The site has no hosted
+search, search API, or yt-dlp dependency. The demo shows search inside Premiere.
+The FAQ leads directly to the closing download section. Free and Pro pricing
+cards are light gray, Unlimited is white, and wrapped details keep buttons aligned.
 
-The loopback preview server remains GET/HEAD-only and does not forward email
-requests to Production. The handoff needs the existing Website API on the same
-origin for real delivery. Local browser verification uses intercepted API
-fixtures, never simulated success in the shipped controller. Checks:
-`node --test tests/cosmos-handoff.test.mjs tests/mobile-computer-link.test.mjs tests/homepage-design.test.mjs`
-and `node --experimental-strip-types --test tests/download-leads.test.mjs tests/send-download-links.test.mjs`,
-then `npm run build`. Native AirDrop still needs an actual iPhone check.
-The main Premiere demo is shown without a decorative window titlebar or frame.
-The hero shows only the official Premiere Pro + YouTube logos, 48px tall
-(40px on narrow phones). The hero footer, demo eyebrow and playback button are
-omitted; background motion and demo playback still honor reduced-motion settings
-and pause when offscreen or in a background tab. The orbit thumbnails are about
-15% larger; the persistent header is the only floating download CTA. The preview
-uses a warm off-black background with matching dark surfaces and light text.
-The Sidestream wordmark has no “s” icon. An account control stays in the header
-at every width and opens an optional dialog linking to the existing production
-Google/account route. Opening the page, searching, and Free onboarding never
-open sign-in automatically. Paid plans retain their explicit, server-owned
-Google → Checkout flow; no authentication or checkout logic is changed.
+- `public/landing/cosmos.css` and `cosmos.js` own layout, thumbnail orbits,
+  the demo, optional account dialog, and desktop setup. Motion pauses offscreen
+  or in background tabs and honors reduced motion. `landing/app.js` highlights
+  the four workflow steps. Failed decorative thumbnails are hidden.
+- Desktop Download opens the three-step installer guide with automatic platform
+  selection, an explicit Mac/Windows switch, and user-confirmed installation.
+  The final step loops the illustrated, captioned `cosmos-setup-guide.mp4` and
+  panel demo. Regenerate it using `python scripts/render-cosmos-setup-video.py`
+  with Pillow, ffmpeg and macOS Arial. Reduced motion exposes native controls.
+- At 900px and below, Download returns to the inline computer handoff form.
+  `public/landing/cosmos-handoff.js` owns email submission, bounded campaign
+  values, retry identity, and native share/copy through `/api/send-download-links`.
+- `public/cosmos.html` remains an unlinked noindex design preview. It shares the
+  CSS and scripts but omits production analytics and regional offer loading.
+  Run `node scripts/serve-cosmos-preview.mjs` and open
+  `http://localhost:5184/cosmos.html`. This loopback server is GET/HEAD-only.
+  Test real handoffs on a site with the Website API. Native AirDrop requires iOS.
 
-Run `node scripts/serve-cosmos-preview.mjs` and open
-`http://localhost:5184/cosmos.html` for the complete interactive preview.
-The loopback-only server requires `yt-dlp` on PATH and provides metadata-only
-YouTube search at `/api/preview/youtube-search?q=...`. It ignores yt-dlp config,
-does not use browser cookies or download video files, limits concurrent searches,
-and keeps a small five-minute in-memory cache. Search results open a three-step
-Mac/Windows installation guide; installer links use the existing production
-download route, and the selected video URL can be copied into the Premiere panel.
-Installation completion is user-confirmed, not detected by the website.
-The last step includes the on-demand, captioned-on-screen 15-second
-`cosmos-setup-guide.mp4`: an illustrated Window → Extensions → Sidestream menu
-sequence followed by the existing real panel demo. A replacement with a real
-Window → Extensions → Sidestream screen recording is still pending.
-Its muted player autoplays and loops when the final setup step opens, pauses on
-step changes/close/backgrounding, and resumes when the tab returns. Reduced motion
-disables autoplay and exposes native controls; blocked autoplay also reveals controls.
-Regenerate the MP4/poster with `python scripts/render-cosmos-setup-video.py`
-(local Pillow, ffmpeg and macOS Arial fonts required). The separate preview
-also includes Higgsfield in the trusted-by row, using the official navigation
-SVG glyph from [higgsfield.ai](https://higgsfield.ai/) in
-`public/landing/assets/brand-higgsfield.svg` (geometry and masks preserved).
-The search bar is white. All 48 orbit cards use distinct YouTube video IDs and
-were checked for unique decoded thumbnail images. Failed decorative thumbnails
-are hidden instead of repeating a shared fallback image.
+Run `node --experimental-strip-types --test tests/homepage-design.test.mjs tests/cosmos-handoff.test.mjs tests/mobile-computer-link.test.mjs tests/checkout-offer-presentation.test.mjs tests/paid-landing.test.mjs`.
+Check the desktop guide, phone handoff, prices, and account and checkout links.
 
-This search endpoint exists only in the local preview server. Publishing the
-static page alone does not publish search; a hosted search service and its own
-capacity/abuse controls must be implemented before a production release.
-No preview links are added to the homepage or sitemap. The hero uses three
-concentric circles of video thumbnails with continuous rotation, scroll-linked
-rotation/expansion and a natural scene exit. Motion pauses offscreen, in background
-tabs and during setup, and respects reduced-motion preferences.
-Check real searches, empty/error states, selected-video continuity through all
-setup steps, Mac/Windows links, keyboard dismissal and desktop/mobile layouts.
-December 8 checks: a new anonymous loopback-origin browser tab loaded without an
-account prompt; real search, selected-video copy, Mac/Windows instructions, Free
-entry points, optional account dialog, GIF-style playback and mobile overflow
-checks passed. The existing homepage/mobile suites (15), checkout contract (5)
-and entitlement suites (32) passed. Cookie-free production requests returned
-200 for the homepage/installer metadata and direct download redirects for both
-platforms; paid entries preserved the chosen plan through the Google redirect.
-Full Google sign-in/payment completion and additional browser engines were not
-exercised. The preview remains local and is not deployed.
+### Historical Daylight homepage design — December 2, 2026
 
-### Daylight homepage design — December 2, 2026
-
-The canonical `/` homepage uses the approved painted daylight background and
+The former homepage used the approved painted daylight background and
 glass desktop navigation/account control. `public/landing/styles.css` owns the
 responsive layout, `public/landing/app.js` owns the demo, smooth mobile camera,
 workflow progress and sign-in dialog, and `public/landing/landscape.js` animates
@@ -101,28 +50,6 @@ The last workflow card clips its contents and has no outside shadow, keeping the
 transition above Pricing clean. There is no theme switch or savings calculator.
 The desktop hero keeps 48–80px of responsive space below its Download free button
 before the next section; mobile retains its compact first-screen spacing.
-
-At 900px and below the header is plain text, the demo crops around the Premiere
-corner/player/download dock and follows the cursor into the timeline. The email
-form is visible immediately, with 44px controls and a 16px input. The workflow
-navigation strip is hidden on mobile; detailed workflow cards remain. Reduced
-motion shows the full demo frame without the camera pan. Desktop retains the
-complete Premiere window and glass account dialog.
-
-`index.html` retains the existing production email, secure computer-link,
-acquisition and regional-price controllers. Native sharing is prepared before
-the tap; Apple devices show “AirDrop link to your computer”. No preview notices or
-simulated submissions ship. Free buttons select Windows on Windows and Mac
-otherwise, with explicit Mac/Windows links in the footer; mobile Free buttons
-return to the open email form. Google sign-in enters the existing auth/account
-route. Paid buttons retain their selected-plan Checkout URLs. Pricing hooks,
-crawler metadata, UGC arrival tracking and Vercel Analytics are preserved.
-
-Checks: `node --test tests/homepage-design.test.mjs tests/mobile-computer-link.test.mjs`,
-the download-leads/send-download-links suites, checkout-contract, entitlement,
-and `npm run build`. Inspect the hero and workflow-to-pricing transition at phone
-and desktop widths; confirm real download hrefs and dialog sign-in hrefs without
-submitting a payment. Native AirDrop still needs an actual iPhone check.
 
 ### Sidestream MCP connection
 
@@ -483,7 +410,7 @@ This repository owns the whole Sidestream web service: the public/account fronte
 
 - `AGENTS.md` - Durable repository instructions for the exact Upgrade, Google authentication, and Stripe sequence plus the only supported Production deployment command.
 - `Sidestream front end 2/Sidestream.html` - Inert `noindex` fallback document for the old exported page URL. Production requests never serve it because `vercel.json` sends the legacy path to `https://sidestream.tv/` with a server-side `308`.
-- `index.html` - Canonical daylight page served at `/`: hero, workflow, pricing, mobile email/secure-link handoff, Google sign-in dialog, real download/Checkout links, acquisition and offer controllers, crawler metadata and structured data. The desktop download chooses the current OS, with explicit platform links in the footer. `public/landing/` owns its styles, demo/camera/background behavior and media. Historical capture dialogs remain dormant.
+- `index.html` - Canonical Cosmos homepage with SEO, attribution and regional pricing. Shared scripts, styling and assets live under `public/landing/`. See the Cosmos homepage section above.
 - `upgrade.html` - Production noindex/no-store three-plan Upgrade page, using the approved glass-card design and shared shader. Paid buttons stay disabled until `/api/checkout/offer?view=plans` returns a valid complete presentation. It renders the exact trusted regional Unlimited amount and global USD monthly amount, then links to `/api/checkout/start?plan=pro_monthly` or `plan=unlimited_one_time`. It forwards only one bounded `activation` and `handoff` value via URL APIs; malformed/duplicate continuation fails closed. Close/Free return to `/account.html` only for `from=account`, otherwise `/`; arbitrary return destinations are ignored. `tests/upgrade-screen.test.mjs` covers controller behavior, failures, timeout, retry, and safe continuation.
 - `prototypes/upgrade-pricing.html` - Historical approved design reference, excluded from the Production build. Its preview-only actions are not the production Upgrade flow.
 - `public/robots.txt` - Public crawler policy copied to `/robots.txt` by Vite. Allows normal search plus OpenAI `OAI-SearchBot`, blocks all `/api/` routes from automatic crawlers, and opts out of training-oriented `GPTBot` separately.
@@ -599,18 +526,11 @@ This repository owns the whole Sidestream web service: the public/account fronte
 
 - Full-app updater replacement: [docs/full-app-updater.md](docs/full-app-updater.md) records the privileged experiment rollback, per-user mechanism gate and unchanged public/paid release boundary. The Mac v1 mechanism passed real signed A-to-B Premiere qualification. Isolated v2 controls add independent cohorts, exact rollback, expiring range delivery and companion policy. Signed v2 resume, actual A-to-B, explicit rollback/restore and shell repair passed. A failed companion exchange safely recovered; the corrected signed build 5-to-6 exchange and new-agent acknowledgment passed. Disable/uninstall passed with stores preserved. Two controlled disabled/offline repeats rendered correctly; the earlier black capture remains unexplained. Integrated-source signed 1.0.26-to-1.0.27 and disabled/offline visible relaunch passed. `scripts/user-update-test-operator.mjs` adds separate-key signed Test approvals with expiry, replay protection and atomic revision checks; `tests/user-update-test-operator.test.mjs` covers real CLI application and rejection paths. Windows employee baseline preparation is separate from the unimplemented Windows updater; Azure login works, while publisher verification/support remains pending. Production service routes, separate trust and future paid-update authorization now have their own [runbook](docs/production-updater.md); initial rollout is held pending qualified production installer artifacts.
 
-- Header/nav - `header`, `.nav`, `.brand`, `.nav-links`; the desktop header exposes Features and Account as compact glass pill links without Pricing or download CTAs
-- Shader background - `#shader-background-root`, `src/main.tsx`, `components/ui/demo.tsx`, the active Paper `MeshGradient`, `components/ui/background-paper-shaders.tsx`, and `src/paper-shaders-compat.d.ts`
-- Vercel Analytics - `src/main.tsx` imports `Analytics` from `@vercel/analytics/react` and renders it alongside the shader component
+- Header and hero - `.header`, `.hero`, `[data-onboard]`, `#setup-dialog`, `#account-dialog` and the inline mobile `#mobile-download-handoff`.
+- Vercel Analytics - `index.html` imports `inject` from `@vercel/analytics`. Paid pages retain their shader and analytics entry.
 - SEO/GEO metadata - `<head>` metadata in `index.html` provides the title, description, robots directive, absolute canonical root URL, Open Graph/Twitter tags, sitemap hint, public OG image, and JSON-LD `Organization`, `WebSite`, `SoftwareApplication`, and `Product` graph for the product surface. Keep this crawler-readable layer aligned with visible product claims. `vercel.json` owns duplicate-host and duplicate-path `308` canonicalization; do not restore client-side redirect code in the legacy file.
-- Hero - `#hero`, `.hero-split`, `.hero-copy`, `.hero-title-line`, `.rotating-copy`, `.rotating-word`, `.hero-subline`, desktop `.desktop-download-ctas`, mobile `.mobile-hero-logos`/`pryt.png`, and the inline mobile `#mobile-download-handoff` form
-- Windows download - `[data-windows-download]` lives beside the hero `[data-download]` `Download for Mac` CTA as a matching white platform pill with a Windows mark and links directly to `https://sidestream.tv/api/download?platform=win32-x64`. The old `#windows-waitlist-gate` markup and capture code remain dormant for historical compatibility, with no active page trigger.
-- Feature sections - `#features` anchor, `.feature-glass` full-bleed frosted backdrop band, the two `.sec-pad` feature blocks, `.feature-subtext` heading sublines, `.shot` video frames with explicit `role="img"` labels, `.demo-poster` fallbacks, responsive `.demo-video` MP4 sources, the bottom inline prewarm/playback observers, and the pointer-driven `.shot` 3D tilt handler
-- Pricing - Homepage `#pricing`, `.pricing-head`, `.plans`, `.plan`, `.plan.featured`, and pricing-only scroll reveal; the three-plan chooser and `#upgrade-controller` live in `upgrade.html`. Both share canonical pricing fallbacks; the chooser enables paid actions only after valid server plan presentation.
-- Closing panel - `.final` sits inside `#pricing` between the pricing cards and laptop mockup, with headline and supporting copy only; the paragraph has no obsolete CTA margin below it, and download actions remain in the hero and Free pricing card
-- Footer - `footer`, `.wordmark`, `.foot-top`, `.foot-bottom`
-- Hero rotating noun - bottom inline `<script>` with `[data-rotating-word]`
-- Download and upgrade actions - `[data-download]`, `[data-windows-download]`, `[data-purchase]`, `#mobile-download-handoff`, and `#toast`; desktop Mac/Windows CTAs retain their direct installers. At or below `900px`, the hero offers “Enter your email” and “Share link”. The inline controller in `index.html` prepares one no-email secure link in the background when entering mobile width; the share button is briefly disabled while preparing. Its first enabled tap calls native sharing directly, preserving iOS user activation so the system share sheet can offer AirDrop. The raw link and Copy button stay hidden on preparation, successful sharing and cancellation. Browsers without native sharing offer one-tap Copy instead; only a rejected share or failed clipboard write reveals `#mobile-download-link-fields`, with manual selection if copying fails. Preparation has a 10-second timeout and explicit retry, and subsequent taps reuse the opaque URL in page memory. Link issuance records the existing secure handoff stage; it is not evidence of a completed share. Successful share/copy feedback replaces the button label; `#mobile-download-status` announces fallback and email/creation errors. Lower-page download taps reveal and return to the email form. Generic Upgrade actions open `/upgrade.html`; named homepage Pro and Unlimited actions enter `/api/checkout/start` with the selected plan, where the server owns Google authentication and Stripe Checkout.
+- Features and pricing - `#features`, `.workflow-card`, `#pricing` and `.price-card` hold the workflow and three plans. The separate chooser in `upgrade.html` enables paid actions only after valid server plan presentation.
+- Downloads - `#installer-download` and the footer's explicit Mac and Windows links use the existing production route. Mobile visitors use `public/landing/cosmos-handoff.js`, which prepares one no-email secure link in the background when entering mobile width. The share button is briefly disabled while preparing. Its first enabled tap calls native sharing directly, preserving iOS user activation so the system share sheet can offer AirDrop. The raw link and Copy button stay hidden on preparation, successful sharing and cancellation. Browsers without native sharing offer one-tap Copy instead; only a rejected share or failed clipboard write reveals `#mobile-download-link-fields`, with manual selection if copying fails. Preparation has a 10-second timeout and explicit retry, and subsequent taps reuse the opaque URL in page memory. Link issuance records the existing secure handoff stage; it is not evidence of a completed share. Successful share/copy feedback replaces the button label; `#mobile-download-status` announces fallback and email/creation errors. Lower-page download taps reveal and return to the email form. Generic Upgrade actions open `/upgrade.html`; named homepage Pro and Unlimited actions enter `/api/checkout/start` with the selected plan, where the server owns Google authentication and Stripe Checkout.
 - Installer and update fulfillment - `data/release-manifest.json` is the default Mac release pointer and `data/release-manifest.windows.json` is the Windows release pointer. `api/download.ts` uses that baseline plus the separate Mac download rollout. `api/releases/latest.ts` may advertise the same immutable Mac rollout candidate through its explicit notice selector only at 100% delivery; stable recovery remains bound to the baseline. The provider switch changes only the byte host: Hetzner uses a five-minute HMAC URL, current-manifest allowlist, loopback authorization, and Nginx internal static serving; Blob remains the one-command rollback. Bare requests remain Mac, `win32-x64` selects Windows, and unknown platforms return `404` instead of silently serving the wrong OS.
 - Anonymous acquisition continuity - `middleware.ts`, `api/_lib/acquisition-cookie.ts`, `api/_lib/acquisition-handoff.ts`, `api/_lib/anonymous-acquisition.ts`, `api/_lib/anonymous-install-claim.ts`, `api/download.ts`, `api/send-download-links.ts`, and `api/installation/claim*.ts` keep browser token, install/receipt hashes, Customer 360 profile, and later verified account/email separate. A signed 30-day first-touch cookie survives direct desktop download, optional email, or no-email seven-day mobile handoff; a locally verified installation connects it to a sparse profile through one 15-minute opaque claim. Missing configuration or tracking failures never block the page/static installer, but association fails closed.
 - Test/local renamed-launcher attribution - `api/_lib/renamed-launcher-attribution.mjs` owns the file-backed claim/binding state machine, and `scripts/run-renamed-launcher-proof-server.mjs` exposes it only on `127.0.0.1`. The raw claim appears only in the operator issue response, unique launcher filename, and redemption request body; the ledger keeps only its hash. Invalid, expired, reused, wrong-filename, release/platform-mismatched, receipt-mismatched, and install-mismatched attempts fail closed. The paired FlowState proof supplies the signed launcher, native receipt, and first-open client.
@@ -1836,6 +1756,13 @@ that the reporting customer completed Google sign-in or recovered their device.
 This folder is a git repository for `git@github.com:alexgmov/Sidestream-Website.git`.
 
 `origin/main` is the only canonical branch and the default source for all work. Existing `codex/*`, `orch/*`, release, detached, and worktree branches are historical/non-canonical: ignore them unless Alex explicitly names one. Agents must not search those branches for newer code, start from them, merge them, create another branch/worktree, push them, or deploy them by default. Start every task by fetching `origin/main`, checking out local `main`, fast-forwarding it with `git pull --ff-only origin main`, and reporting `git status --short --branch`. Work directly on synchronized local `main`, commit there, and push only `main:main`. If `main` cannot fast-forward or unrelated local changes are present, stop and ask Alex rather than switching branches.
+
+For a new commit on clean local main, run `npm run verify:production-source -- --pre-push`
+to verify the fetched remote tip is current and the push is a fast-forward.
+This mode retains the checkout, project and live ancestry checks. Run entitlement
+tests and build before pushing `main:main`. Run `npm run verify:production-source`
+without flags to require exact remote equality, then `npm run verify:production-live`
+to check the canonical SHA and direct Checkout redirect after the Git deployment.
 
 Relevant tracked files are the canonical root HTML page, legacy static redirect, React shader entry/component files, Vite/Tailwind/shadcn config, README, `.thumbnail`, generated WebM/MP4 demo assets, and reference screenshots. Finder `.DS_Store`, `node_modules/`, `dist/`, raw demo source renders, Premiere/After Effects project files, and local auto-save/download folders are ignored.
 

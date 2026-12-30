@@ -132,7 +132,7 @@ test("desktop does not prepare a handoff and mobile entry returns to the email f
   }
   assert.equal(f.byId("mobile-download-email").focused, true);
   assert.equal(f.byId("mobile-download-handoff").scrolled, true);
-  assert.match(cosmos, /function openSetup\(video = null\) \{\s*if \(focusMobileHandoff\(\)\) return;/);
+  assert.match(cosmos, /function openSetup\(\) \{\s*if \(focusMobileHandoff\(\)\) return;/);
   assert.match(html, /data-platform-download data-mobile-handoff>Mac/);
   assert.match(html, /data-windows-download data-mobile-handoff>Windows/);
   assert.match(html, /<script defer src="\/landing\/cosmos-handoff.js"><\/script>/);

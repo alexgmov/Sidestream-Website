@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="application-name" content="Sidestream" />
 <meta name="apple-mobile-web-app-title" content="Sidestream" />
-<meta name="theme-color" content="#ebe5d7" />
+<meta name="theme-color" content="#171817" />
 <link rel="canonical" href="https://sidestream.tv/" />
 <link rel="sitemap" type="application/xml" href="https://sidestream.tv/sitemap.xml" />
 <meta property="og:type" content="website" />
@@ -158,77 +158,98 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/landing/styles.css">
-<script defer src="/landing/landscape.js"></script>
+<link rel="stylesheet" href="/landing/cosmos.css">
+<script defer src="/landing/cosmos.js"></script>
+<script defer src="/landing/cosmos-handoff.js"></script>
 <script defer src="/landing/app.js"></script>
 <script defer src="/ugc-arrival.js"></script>
 <script type="module">import { inject } from "@vercel/analytics"; inject();</script>
 </head>
 <body>
-<a href="#main" class="skip-link">Skip to content</a>
-<div class="landscape-wrap" aria-hidden="true"><canvas id="landscape"></canvas><div class="landscape-shade"></div></div>
-<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
-<symbol id="email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
-<symbol id="airdrop" viewBox="0 0 24 24"><path d="m12 14-5 7h10l-5-7Z"/><path d="M8 14a6 6 0 1 1 8 0M5 17a10 10 0 1 1 14 0"/><circle cx="12" cy="9" r="1"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
-<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
-<symbol id="clip" viewBox="0 0 24 24"><path d="M7 4H4v16h3M17 4h3v16h-3M8 12h8"/></symbol>
-<symbol id="drag" viewBox="0 0 24 24"><path d="m5 3 13 9-6 1-3 6-4-16ZM15 17h6v5h-6"/></symbol>
-<symbol id="youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5" fill="currentColor" stroke="none"/><path d="m10 9 6 3-6 3Z" fill="var(--icon-cutout,#10203b)" stroke="none"/></symbol>
-<symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></symbol>
-<symbol id="tiktok" viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 1 1-4-4m4-8c.4 4 2.5 6 6 6" stroke-width="2.5"/></symbol>
-<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.6 8.6 0 0 1 10.8 3.5a8.7 8.7 0 1 0 9.7 9.7Z"/></symbol>
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
-</defs></svg>
-<header class="header"><nav class="nav liquid" aria-label="Main navigation">
-<a class="wordmark" href="#" aria-label="Sidestream home">Sidestream</a>
-<div class="nav-links"><a href="#features">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div>
-<a class="nav-cta liquid" data-download data-mobile-handoff data-platform-download href="https://sidestream.tv/api/download">Download free <svg><use href="#arrow"/></svg></a>
-</nav></header>
-<div class="header-actions" role="group" aria-label="Account">
-  <button id="profile-toggle" class="profile-toggle liquid" type="button" aria-label="Log in to your account" aria-haspopup="dialog" aria-controls="login-dialog"><span class="profile-avatar" aria-hidden="true"><svg><use href="#user"/></svg></span><span class="profile-label">Log in</span></button>
-</div>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="svg-defs" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol><symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol></defs></svg>
+<header class="header"><a class="wordmark" href="#" aria-label="Sidestream home">Sidestream</a><nav aria-label="Main navigation"><a href="#features">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></nav><div class="header-actions"><button class="button button-primary" data-onboard><svg aria-hidden="true"><use href="#download"/></svg>Download</button><button id="account-toggle" class="account-toggle" type="button" aria-label="Your account" aria-haspopup="dialog" aria-controls="account-dialog"><svg aria-hidden="true"><use href="#user"/></svg><span>Account</span></button></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-<div class="hero-copy">
-<h1 id="hero-title"><span class="hero-title-line">Download 4K YouTube videos</span><br><em>inside Premiere Pro.</em></h1>
-<div class="app-row" role="group" aria-label="Premiere Pro and YouTube"><img class="premiere-logo" src="/landing/assets/brand-premiere-pro-official.svg" width="28" height="28" alt="Premiere Pro"><span class="youtube-logo-frame"><img class="youtube-logo" src="/landing/assets/brand-youtube-official.png" width="1255" height="1075" alt="YouTube"></span></div>
+<div class="orbit" aria-hidden="true">
+<span class="orbit-card" data-ring="0" data-angle="0.150000" style="--x:346.07px;--y:52.30px;--w:75px;--r:7.39deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="0.673599" style="--x:273.55px;--y:218.33px;--w:75px;--r:24.38deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/RsfNXWo8zMU/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="1.197198" style="--x:127.74px;--y:325.86px;--w:75px;--r:16.99deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/70HLAFyOgnQ/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="1.720796" style="--x:-52.30px;--y:346.07px;--w:75px;--r:-7.39deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/p8zf7YBBXLA/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="2.244395" style="--x:-218.33px;--y:273.55px;--w:75px;--r:-24.38deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/JgWB0Z9n0rc/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="2.767994" style="--x:-325.86px;--y:127.74px;--w:75px;--r:-16.99deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/xtHZKToMvus/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="3.291593" style="--x:-346.07px;--y:-52.30px;--w:75px;--r:7.39deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/WhWc3b3KhnY/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="3.815191" style="--x:-273.55px;--y:-218.33px;--w:75px;--r:24.38deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/ynrv5BhUD0k/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="4.338790" style="--x:-127.74px;--y:-325.86px;--w:75px;--r:16.99deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/6enk2795VQE/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="4.862389" style="--x:52.30px;--y:-346.07px;--w:75px;--r:-7.39deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/gJ-qB05ILtE/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="5.385988" style="--x:218.33px;--y:-273.55px;--w:75px;--r:-24.38deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/ofUOATVjKF0/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="0" data-angle="5.909587" style="--x:325.86px;--y:-127.74px;--w:75px;--r:-16.99deg;--opacity:0.25;--depth:1"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/NLw0Ej5in4M/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="0.320000" style="--x:488.86px;--y:162.00px;--w:113px;--r:14.93deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/6tmbeLTHC_0/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="0.712699" style="--x:389.65px;--y:336.75px;--w:113px;--r:24.74deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/NcBjx_eyvxc/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="1.105398" style="--x:231.12px;--y:460.23px;--w:113px;--r:20.05deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/tOfuUhDl90w/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="1.498097" style="--x:37.41px;--y:513.64px;--w:113px;--r:3.62deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/uwpYsifnen0/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="1.890796" style="--x:-162.00px;--y:488.86px;--w:113px;--r:-14.93deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/eV6lTEY95yY/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="2.283495" style="--x:-336.75px;--y:389.65px;--w:113px;--r:-24.74deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/J97_zQ0jcHM/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="2.676194" style="--x:-460.23px;--y:231.12px;--w:113px;--r:-20.05deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/1La4QzGeaaQ/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="3.068894" style="--x:-513.64px;--y:37.41px;--w:113px;--r:-3.62deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/qmN1Gf8rRc8/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="3.461593" style="--x:-488.86px;--y:-162.00px;--w:113px;--r:14.93deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/15VU_mbcrB0/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="3.854292" style="--x:-389.65px;--y:-336.75px;--w:113px;--r:24.74deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/R6MlUcmOul8/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="4.246991" style="--x:-231.12px;--y:-460.23px;--w:113px;--r:20.05deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/bQmzk05I3nw/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="4.639690" style="--x:-37.41px;--y:-513.64px;--w:113px;--r:3.62deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/okE2130c4Xw/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="5.032389" style="--x:162.00px;--y:-488.86px;--w:113px;--r:-14.93deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="5.425088" style="--x:336.75px;--y:-389.65px;--w:113px;--r:-24.74deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/wews1XYBus4/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="5.817787" style="--x:460.23px;--y:-231.12px;--w:113px;--r:-20.05deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/4ho6585isjY/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="1" data-angle="6.210486" style="--x:513.64px;--y:-37.41px;--w:113px;--r:-3.62deg;--opacity:0.65;--depth:2"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="0.040000" style="--x:689.45px;--y:27.59px;--w:155px;--r:2.00deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/GoQ9Y2WTrOc/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="0.354159" style="--x:647.18px;--y:239.29px;--w:155px;--r:16.26deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/f6VztuVWGI0/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="0.668319" style="--x:541.56px;--y:427.57px;--w:155px;--r:24.32deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/_cMxraX_5RE/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="0.982478" style="--x:382.92px;--y:573.99px;--w:155px;--r:23.08deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/QCarJMk5foY/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="1.296637" style="--x:186.81px;--y:664.23px;--w:155px;--r:13.03deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/df6K0AAJ-y4/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="1.610796" style="--x:-27.59px;--y:689.45px;--w:155px;--r:-2.00deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/R7TLwKwixZA/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="1.924956" style="--x:-239.29px;--y:647.18px;--w:155px;--r:-16.26deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/Ucj2LazI-bE/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="2.239115" style="--x:-427.57px;--y:541.56px;--w:155px;--r:-24.32deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/lf4sFVEER3A/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="2.553274" style="--x:-573.99px;--y:382.92px;--w:155px;--r:-23.08deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/n3rQ7UWBfZs/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="2.867433" style="--x:-664.23px;--y:186.81px;--w:155px;--r:-13.03deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/l8RyXIzncfU/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="3.181593" style="--x:-689.45px;--y:-27.59px;--w:155px;--r:2.00deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/XYLg6Y1eMzo/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="3.495752" style="--x:-647.18px;--y:-239.29px;--w:155px;--r:16.26deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/94RlqLpo7bE/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="3.809911" style="--x:-541.56px;--y:-427.57px;--w:155px;--r:24.32deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/IxF55qB4CuQ/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="4.124070" style="--x:-382.92px;--y:-573.99px;--w:155px;--r:23.08deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/s_9G_f007oU/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="4.438230" style="--x:-186.81px;--y:-664.23px;--w:155px;--r:13.03deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/W0PrnBQs_W4/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="4.752389" style="--x:27.59px;--y:-689.45px;--w:155px;--r:-2.00deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/fIiCVZr6Jdc/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="5.066548" style="--x:239.29px;--y:-647.18px;--w:155px;--r:-16.26deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/1nf61dNdzPc/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="5.380708" style="--x:427.57px;--y:-541.56px;--w:155px;--r:-24.32deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/Dw7_9KIeWE0/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="5.694867" style="--x:573.99px;--y:-382.92px;--w:155px;--r:-23.08deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/4Z9mUjtFJYY/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
+<span class="orbit-card" data-ring="2" data-angle="6.009026" style="--x:664.23px;--y:-186.81px;--w:155px;--r:-13.03deg;--opacity:0.95;--depth:3"><span class="orbit-card-inner"><img src="https://i.ytimg.com/vi/FlYSl4OyYdo/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"></span></span>
 </div>
-<div class="panel-stage" id="panel-stage">
-<div class="panel-card" id="panel-card">
-<div id="extension" class="panel-screen"><video id="panel-demo" muted loop playsinline preload="auto" poster="/landing/assets/panel-demo-reference-poster.jpg" role="button" tabindex="0" aria-label="Play Sidestream demo"><source src="/landing/assets/panel-demo-reference.mp4" type="video/mp4"></video><svg class="panel-window-controls" viewBox="0 0 1512 886" aria-hidden="true" focusable="false"><g stroke-width="0.6"><circle cx="20" cy="20" r="6" fill="#ff5f57" stroke="#e0443e"/><circle cx="40" cy="20" r="6" fill="#febc2e" stroke="#dea123"/><circle cx="60" cy="20" r="6" fill="#28c840" stroke="#1aab29"/></g></svg></div>
-</div>
-</div>
-<div class="hero-actions"><a class="button button-primary liquid" data-download data-mobile-handoff data-platform-download href="https://sidestream.tv/api/download"><svg><use href="#download"/></svg>Download free</a></div>
-<form id="mobile-download-handoff" class="mobile-download-handoff glass" aria-labelledby="mobile-download-title" novalidate>
+<div class="hero-content">
+<div class="app-pair" role="group" aria-label="Premiere Pro plus YouTube"><img class="premiere-logo" src="/landing/assets/brand-premiere-pro-official.svg" width="48" height="48" alt="Premiere Pro"><span aria-hidden="true">+</span><span class="youtube-logo-frame"><img class="youtube-logo" src="/landing/assets/brand-youtube-official.png" width="1255" height="1075" alt="YouTube"></span></div>
+<h1 id="hero-title">Download YouTube&nbsp;Videos<br> <span>Inside Premiere Pro</span></h1>
+<p class="hero-description">Search, preview, and download in up to 4K.<br> All without leaving your edit.</p>
+<div class="hero-actions"><button class="button button-primary hero-download" data-onboard><svg aria-hidden="true"><use href="#download"/></svg>Download free</button></div>
+<form id="mobile-download-handoff" class="mobile-download-handoff" aria-labelledby="mobile-download-title" novalidate>
   <h2 id="mobile-download-title">Get Sidestream on your computer</h2>
   <div class="mobile-download-options">
     <div id="mobile-download-handoff-fields" class="mobile-download-fields">
       <label class="mobile-download-label" for="mobile-download-email">Email address</label>
       <input id="mobile-download-email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" maxlength="254" placeholder="you@email.com" aria-describedby="mobile-download-status" required>
-      <button class="button button-primary liquid" id="mobile-download-submit" type="submit">Email it to me</button>
+      <button class="button button-primary" id="mobile-download-submit" type="submit">Email it to me</button>
     </div>
-    <button id="mobile-download-copy-link" disabled class="button button-secondary liquid" type="button" aria-controls="mobile-download-link-fields" aria-expanded="false"><svg aria-hidden="true"><use href="#airdrop"/></svg><span id="mobile-download-share-label">AirDrop link to your computer</span></button>
+    <button id="mobile-download-copy-link" disabled class="button button-secondary" type="button" aria-controls="mobile-download-link-fields" aria-expanded="false"><span id="mobile-download-share-label">AirDrop link to your computer</span></button>
     <div id="mobile-download-link-fields" class="mobile-download-fields" hidden>
       <label class="mobile-download-label" for="mobile-download-link">Your computer download link</label>
       <input id="mobile-download-link" type="text" readonly inputmode="none" autocomplete="off" spellcheck="false">
-      <button id="mobile-download-copy-ready-link" class="button button-secondary liquid" type="button">Copy link</button>
+      <button id="mobile-download-copy-ready-link" class="button button-secondary" type="button">Copy link</button>
     </div>
   </div>
   <p id="mobile-download-status" class="mobile-download-status" role="status" aria-live="polite"></p>
 </form>
+</div>
 </section>
-<div class="page-content">
+<section id="demo" class="demo-section section-width" aria-labelledby="demo-title"><div class="section-intro"><h2 id="demo-title">From YouTube<br><span>to your timeline.</span></h2><p>Your search, your preview, your download.<br>Right where you’re already working.</p></div><div class="demo-window"><video id="demo-video" muted loop playsinline preload="metadata" poster="/landing/assets/panel-demo-reference-poster.jpg" aria-label="Sidestream demonstration inside Premiere Pro"><source src="/landing/assets/panel-demo-reference.mp4" type="video/mp4"></video></div></section>
 <section id="features" class="features-section workflow-section section-width" aria-labelledby="features-title">
   <div class="workflow-layout">
     <aside class="workflow-overview">
-      <p class="eyebrow">HOW IT WORKS</p>
-      <h2 id="features-title">From YouTube<br><em>to your timeline.</em></h2>
+      <h2 id="features-title">How it works.</h2>
       <nav class="workflow-nav" aria-label="Video workflow">
         <a class="workflow-nav-link is-active" data-step-link="search" href="#workflow-search" aria-current="step"><span class="workflow-nav-number">01</span>Search videos</a>
         <a class="workflow-nav-link" data-step-link="preview" href="#workflow-preview"><span class="workflow-nav-number">02</span>Preview and clip</a>
@@ -281,11 +302,11 @@
 <section id="pricing" class="pricing-section section-width" aria-labelledby="pricing-title">
 <div class="section-intro"><p class="eyebrow">PRICING</p><h2 id="pricing-title">Choose your plan.</h2><p>Start free. Upgrade for unlimited downloads and 4K.</p></div>
 <div class="pricing-grid">
-<article class="price-card glass"><div class="price-top"><h3>Free</h3><span class="plan-badge">Free to start</span></div><div class="price"><strong>$0</strong><span>to start</span></div><p class="plan-allowance">10 downloads total</p><p class="plan-terms">No payment required.</p><a class="button button-secondary liquid" data-download data-mobile-handoff data-platform-download href="https://sidestream.tv/api/download">Start free <svg><use href="#arrow"/></svg></a><ul><li>Up to 1080p</li><li>Full video and audio downloads</li><li>YouTube search and preview</li><li>Import directly into your edit</li></ul></article>
+<article class="price-card glass"><div class="price-top"><h3>Free</h3><span class="plan-badge">Free to start</span></div><div class="price"><strong>$0</strong><span>to start</span></div><p class="plan-allowance">10 downloads total</p><p class="plan-terms">No payment required.</p><a class="button button-secondary liquid" data-onboard href="https://sidestream.tv/api/download">Start free <svg><use href="#arrow"/></svg></a><ul><li>Up to 1080p</li><li>Full video and audio downloads</li><li>YouTube search and preview</li><li>Import directly into your edit</li></ul></article>
 <article class="price-card glass"><div class="price-top"><h3>Pro</h3><span class="plan-badge">Step up to 4K</span></div><div class="price"><strong><span class="amt" data-pro-monthly-price>$7.99</span></strong><span>/ month</span></div><p class="plan-allowance">Unlimited 4K downloads</p><p class="plan-terms">Renews monthly. Cancel anytime.</p><a class="button button-secondary liquid" href="/api/checkout/start?plan=pro_monthly">Get Pro <svg><use href="#arrow"/></svg></a><ul><li>Up to 4K</li><li>Unlimited video and audio downloads</li><li>YouTube search and preview</li><li>Import directly into your edit</li><li class="excluded">Social downloads not included</li></ul></article>
-<article class="price-card featured glass"><div class="price-top"><h3>Unlimited</h3><span class="plan-badge">Pay once</span></div><div class="price"><strong><span class="amt" data-checkout-offer-price aria-live="polite">$24.99</span></strong><span data-checkout-offer-cadence>one-time</span></div><p class="plan-allowance">Unlimited video &amp; social downloads</p><p class="plan-terms" data-checkout-offer-one-time-term>One payment. No subscription.</p><p class="plan-terms" data-checkout-offer-annual-term hidden>Billed yearly. Renews automatically.</p><a class="button button-primary liquid" href="/api/checkout/start?plan=unlimited_one_time">Get Unlimited <svg><use href="#arrow"/></svg></a><ul><li>Everything in Pro</li><li>Social downloads included<br>Instagram, TikTok, LinkedIn &amp; X</li><li>Up to 4K where available</li><li>Use on up to two devices</li></ul></article>
+<article class="price-card featured glass"><div class="price-top"><h3>Unlimited</h3><span class="plan-badge" data-offer-badge>Pay once</span></div><div class="price"><strong><span class="amt" data-checkout-offer-price aria-live="polite">$24.99</span></strong><span data-checkout-offer-cadence>one-time</span></div><p class="plan-allowance">Unlimited video &amp; social downloads</p><p class="plan-terms" data-checkout-offer-one-time-term>One payment. No subscription.</p><p class="plan-terms" data-checkout-offer-annual-term hidden>Billed yearly. Renews automatically.</p><a class="button button-primary liquid" href="/api/checkout/start?plan=unlimited_one_time">Get Unlimited <svg><use href="#arrow"/></svg></a><ul><li>Everything in Pro</li><li>Social downloads included<br>Instagram, TikTok, LinkedIn &amp; X</li><li>Up to 4K where available</li><li>Use on up to two devices</li></ul></article>
 </div>
-<div class="pricing-notes"><span>USD pricing · Mac & Windows</span></div>
+<div class="pricing-notes"><span><span data-price-currency>USD pricing</span> · Mac &amp; Windows</span></div>
 </section>
 <section id="faq" class="faq-section section-width" aria-labelledby="faq-title"><div><p class="eyebrow">FAQ</p><h2 id="faq-title">Questions?</h2></div><div class="faq-list">
 <details><summary>Which apps does Sidestream work in?<span>+</span></summary><p>Sidestream works inside Premiere Pro on macOS and Windows. After Effects support is available in the Mac beta.</p></details>
@@ -293,71 +314,23 @@
 <details><summary>Can I download only part of a video?<span>+</span></summary><p>Yes. Set the in and out points for the section you want, then download that clip.</p></details>
 <details><summary>How do I get 4K downloads?<span>+</span></summary><p>Choose Pro or Unlimited. Sidestream selects an editor-compatible format up to 4K when the source provides it.</p></details>
 </div></section>
-<section id="trusted-by" class="trusted-section section-width" aria-labelledby="trusted-title">
-  <h2 id="trusted-title">Trusted by</h2>
-  <ul class="trust-logos" aria-label="Trusted by these companies">
-    <li class="trust-logo trust-wispr"><img src="/landing/assets/brand-wispr-flow.svg" width="807" height="131" alt="Wispr Flow" loading="lazy" decoding="async"></li>
-    <li class="trust-logo trust-cluely"><img src="/landing/assets/brand-cluely.svg" width="84" height="22" alt="Cluely" loading="lazy" decoding="async"></li>
-    <li class="trust-logo trust-loyal"><span>Loyal AI</span></li>
-    <li class="trust-logo trust-adobe"><img src="/landing/assets/brand-adobe.svg" width="69" height="69" alt="" loading="lazy" decoding="async"><span>Adobe</span></li>
-  </ul>
-  <div class="trust-platforms"><span class="platforms-label">Available on</span><span class="platform-brand"><img src="/landing/assets/brand-apple.svg" width="14" height="17" alt="" loading="lazy" decoding="async">Apple</span><span class="platform-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v9H2Zm11 0h9v9h-9ZM2 13h9v9H2Zm11 0h9v9h-9Z"/></svg>Windows</span></div>
-</section>
-<section class="closing section-width glass"><h2>Download videos.<br><em>Don't use sketchy websites.</em></h2><a class="button button-primary liquid" data-download data-mobile-handoff data-platform-download href="https://sidestream.tv/api/download"><svg><use href="#download"/></svg>Download free</a><p>10 free downloads. No payment required.</p></section>
-<footer class="section-width"><a href="#" class="wordmark">Sidestream</a><nav class="footer-links" aria-label="Downloads and account"><a href="https://sidestream.tv/api/download" data-download>Mac</a><a href="https://sidestream.tv/api/download?platform=win32-x64" data-windows-download>Windows</a><a href="/account.html">Account</a></nav></footer>
-</div>
+<section class="closing section-width glass"><h2>Download videos.<br><em>Don't use sketchy websites.</em></h2><a class="button button-primary liquid" data-onboard href="https://sidestream.tv/api/download"><svg><use href="#download"/></svg>Download free</a><p>10 free downloads. No payment required.</p></section>
+<footer class="section-width"><a href="#" class="wordmark">Sidestream</a><nav class="footer-links" aria-label="Downloads and account"><a href="https://sidestream.tv/api/download" data-platform-download data-mobile-handoff>Mac</a><a href="https://sidestream.tv/api/download?platform=win32-x64" data-windows-download data-mobile-handoff>Windows</a><a href="/account.html">Account</a></nav></footer>
+
 </main>
-<dialog id="login-dialog" class="login-dialog glass" aria-labelledby="login-title" aria-describedby="login-description">
-  <button class="login-close dialog-close" type="button" aria-label="Close login"><svg><use href="#close"/></svg></button>
-  <div class="login-avatar" aria-hidden="true"><svg><use href="#user"/></svg></div>
-  <p class="eyebrow">YOUR ACCOUNT</p>
-  <h2 id="login-title">Log in to Sidestream</h2>
-  <p id="login-description">Manage your plan and devices.</p>
-  <a id="google-login" class="button button-secondary liquid" href="/api/auth/google/start?next=/account.html" autofocus>
-    <svg class="google-mark" viewBox="0 0 18 18" aria-hidden="true" stroke="none"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.797 2.716v2.258h2.909c1.702-1.567 2.684-3.875 2.684-6.615Z"/><path fill="#34A853" d="M9 18c2.43 0 4.468-.806 5.956-2.18l-2.909-2.258c-.806.54-1.835.86-3.047.86-2.344 0-4.328-1.583-5.036-3.71H.957v2.332A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.964 10.712A5.41 5.41 0 0 1 3.682 9c0-.594.102-1.173.282-1.712V4.956H.957A9 9 0 0 0 0 9c0 1.452.347 2.827.957 4.044l3.007-2.332Z"/><path fill="#EA4335" d="M9 3.578c1.321 0 2.507.454 3.44 1.346l2.581-2.581C13.464.892 11.426 0 9 0A9 9 0 0 0 .957 4.956l3.007 2.332C4.672 5.161 6.656 3.578 9 3.578Z"/></svg>
-    Continue with Google
-  </a>
+<dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title" aria-describedby="account-description">
+<button class="dialog-close" type="button" aria-label="Close account">×</button>
+<div class="account-avatar" aria-hidden="true"><svg><use href="#user"/></svg></div>
+<h2 id="account-title">Your Sidestream account.</h2>
+<p id="account-description">Manage your plan and devices.</p>
+<a class="button button-primary" id="google-login" href="/api/auth/google/start?next=/account.html">Continue with Google <span aria-hidden="true">↗</span></a>
+<p class="account-note">No account needed to explore or download the app.</p>
 </dialog>
-  <div class="email-gate" id="download-email-gate" hidden>
-    <button class="email-gate-backdrop" type="button" data-email-gate-close aria-label="Close email prompt"></button>
-    <section class="email-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="download-email-title" aria-describedby="download-email-copy">
-      <button class="email-gate-close" type="button" data-email-gate-close aria-label="Close email prompt"></button>
-      <p class="email-gate-eyebrow">Mac download</p>
-      <h2 class="email-gate-title" id="download-email-title">Download Sidestream</h2>
-      <p class="email-gate-copy" id="download-email-copy">Enter your email to start the Mac installer.</p>
-      <form class="email-gate-form" id="download-email-form" novalidate>
-        <label class="email-gate-label" for="download-email-input">Email</label>
-        <input class="email-gate-input" id="download-email-input" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-        <p class="email-gate-error" id="download-email-error" aria-live="polite"></p>
-        <button class="button button-primary liquid" id="download-email-submit" type="submit">Start download</button>
-      </form>
-    </section>
-  </div>
-
-  <div class="email-gate" id="windows-waitlist-gate" hidden>
-    <button class="email-gate-backdrop" type="button" data-windows-waitlist-close aria-label="Close Windows waitlist prompt"></button>
-    <section class="email-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="windows-waitlist-title" aria-describedby="windows-waitlist-copy">
-      <button class="email-gate-close" type="button" data-windows-waitlist-close aria-label="Close Windows waitlist prompt"></button>
-      <p class="email-gate-eyebrow">Windows waitlist</p>
-      <h2 class="email-gate-title" id="windows-waitlist-title">Join the Windows waitlist</h2>
-      <p class="email-gate-copy" id="windows-waitlist-copy">Drop your email and we will notify you when the Windows build is ready.</p>
-      <form class="email-gate-form" id="windows-waitlist-form" novalidate>
-        <label class="email-gate-label" for="windows-waitlist-input">Email</label>
-        <input class="email-gate-input" id="windows-waitlist-input" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-        <p class="email-gate-message" id="windows-waitlist-status" aria-live="polite"></p>
-        <button class="button button-primary liquid" id="windows-waitlist-submit" type="submit">Join waitlist</button>
-      </form>
-    </section>
-  </div>
-
-<div class="toast" id="toast" role="status"><span id="toast-msg"></span></div>
+<dialog id="setup-dialog" aria-labelledby="setup-title" aria-describedby="setup-description"><button class="dialog-close" aria-label="Close setup">×</button><div class="setup-brand">Sidestream</div><ol class="setup-progress" aria-label="Setup progress"><li data-progress="0" aria-current="step"><span>1</span>Download</li><li data-progress="1"><span>2</span>Install</li><li data-progress="2"><span>3</span>Open in Premiere</li></ol>
+<div class="setup-step" data-step="0"><div class="setup-illustration"><span class="app-tile" aria-hidden="true"><svg><use href="#download"/></svg></span><span class="setup-connector">→</span><img class="app-tile premiere-tile" src="/landing/assets/brand-premiere-pro-official.svg" alt="Premiere Pro" width="64" height="64"></div><h2 id="setup-title">Bring YouTube<br>into Premiere Pro.</h2><p id="setup-description">Download Sidestream to bring this workflow into Premiere Pro. Start with 10 free downloads, up to 1080p.</p><div class="platform-switch" role="group" aria-label="Your computer"><button data-platform="mac" aria-pressed="true">Mac</button><button data-platform="windows" aria-pressed="false">Windows</button></div><a id="installer-download" class="button button-primary setup-primary" href="https://sidestream.tv/api/download">Download for Mac <svg aria-hidden="true"><use href="#download"/></svg></a><p class="setup-fineprint">Free to start · No payment required</p><button class="text-button setup-skip" data-next="1">Already downloaded? Continue →</button></div>
+<div class="setup-step" data-step="1" hidden><span class="setup-step-icon" aria-hidden="true">↧</span><h2>Install Sidestream.</h2><p>Save your work and quit Premiere Pro first.</p><ol id="install-instructions" class="install-instructions"></ol><p class="setup-help">Keep this guide open while you finish installing.</p><button class="button button-primary setup-primary" data-next="2">I’ve installed it <svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="text-button setup-skip" data-next="0">← Back to download</button></div>
+<div class="setup-step" data-step="2" hidden><h2>Welcome to your flow.</h2><p>Reopen Premiere Pro, then open Sidestream from the menu:</p><figure class="setup-video"><video id="setup-video" muted loop playsinline preload="none" poster="/landing/assets/cosmos-setup-guide-poster.jpg" aria-label="Setup guide: open Window, choose Extensions, then click Sidestream"><source src="/landing/assets/cosmos-setup-guide.mp4" type="video/mp4"></video><figcaption>Watch the 15-second setup guide.</figcaption></figure><div class="menu-path"><span>Window</span><b>›</b><span>Extensions</span><b>›</b><strong>Sidestream</strong></div><p class="setup-start-description">Search for a video, preview it, then download and drag it into your timeline.</p><details class="setup-troubleshooting"><summary>Don’t see Sidestream?</summary><p>Fully quit and reopen Premiere Pro after installing. Look under Window → Extensions (or Extensions (Legacy), depending on your Premiere version). If it’s still missing, run the installer again with Premiere closed.</p></details><button class="button button-primary setup-primary" id="finish-setup">Back to exploring <svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="text-button setup-skip" data-next="1">← Back to install</button></div></dialog>
 <script>
-    if (/Windows/i.test(navigator.userAgent)) {
-      document.querySelectorAll("[data-platform-download]").forEach((link) => {
-        link.href = "https://sidestream.tv/api/download?platform=win32-x64";
-      });
-    }
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const checkoutOfferPrices = Array.from(
       document.querySelectorAll("[data-checkout-offer-price]")
     );
@@ -388,8 +361,15 @@
           ) {
             return;
           }
+          document.querySelectorAll("[data-price-currency]").forEach((note) => {
+            note.textContent = offer.currency === "USD" ? "USD pricing" : `Pro in USD · Unlimited in ${offer.currency}`;
+          });
+          document.querySelectorAll("[data-offer-badge]").forEach((badge) => {
+            badge.textContent = offer.billingCadence === "year" ? "Yearly" : "Pay once";
+          });
           checkoutOfferPrices.forEach((price) => {
             price.textContent = offer.formattedPrice;
+            price.classList.toggle("long-price", offer.formattedPrice.length > 6);
           });
           checkoutOfferCadences.forEach((cadence) => {
             cadence.textContent = offer.billingCadence === "year" ? "per year" : "one-time";
@@ -402,192 +382,6 @@
         .catch(() => {
           // Keep the global catalog price already rendered in the HTML.
         });
-    }
-
-    // Download / purchase actions
-    const toast = document.getElementById("toast");
-    const toastMsg = document.getElementById("toast-msg");
-    const emailGate = document.getElementById("download-email-gate");
-    const emailGateForm = document.getElementById("download-email-form");
-    const emailGateInput = document.getElementById("download-email-input");
-    const emailGateError = document.getElementById("download-email-error");
-    const emailGateSubmit = document.getElementById("download-email-submit");
-    const emailGateCloseControls = Array.from(document.querySelectorAll("[data-email-gate-close]"));
-    const windowsWaitlistGate = document.getElementById("windows-waitlist-gate");
-    const windowsWaitlistForm = document.getElementById("windows-waitlist-form");
-    const windowsWaitlistInput = document.getElementById("windows-waitlist-input");
-    const windowsWaitlistSubmit = document.getElementById("windows-waitlist-submit");
-    const windowsWaitlistStatus = document.getElementById("windows-waitlist-status");
-    const windowsWaitlistOpenControls = Array.from(document.querySelectorAll("[data-windows-waitlist-open]"));
-    const windowsWaitlistCloseControls = Array.from(document.querySelectorAll("[data-windows-waitlist-close]"));
-    const mobileDownloadForm = document.getElementById("mobile-download-handoff");
-    const mobileDownloadEmailOption = document.getElementById("mobile-download-email-option");
-    const mobileDownloadFields = document.getElementById("mobile-download-handoff-fields");
-    const mobileDownloadInput = document.getElementById("mobile-download-email");
-    const mobileDownloadSubmit = document.getElementById("mobile-download-submit");
-    const mobileDownloadCopyLink = document.getElementById("mobile-download-copy-link");
-    const mobileDownloadLinkFields = document.getElementById("mobile-download-link-fields");
-    const mobileDownloadLink = document.getElementById("mobile-download-link");
-    const mobileDownloadCopyReadyLink = document.getElementById("mobile-download-copy-ready-link");
-    const mobileDownloadStatus = document.getElementById("mobile-download-status");
-    const mobileDownloadMedia = window.matchMedia("(max-width: 900px)");
-    const downloadEmailStorageKey = "sidestream.download.email";
-    const windowsWaitlistStorageKey = "sidestream.windows.email";
-    let pendingDownloadLink = null;
-    let pendingDownloadUrl = "/api/download";
-    let mobileDownloadAttemptEmail = "";
-    let mobileDownloadAttemptKey = "";
-    let toastTimer;
-
-    function ping(msg) {
-      toastMsg.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
-    }
-
-    function isValidDownloadEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
-    function getStoredDownloadEmail() {
-      try {
-        return window.localStorage.getItem(downloadEmailStorageKey) || "";
-      } catch (error) {
-        return "";
-      }
-    }
-
-    function setStoredDownloadEmail(email) {
-      try {
-        window.localStorage.setItem(downloadEmailStorageKey, email);
-      } catch (error) {
-        // Email capture should not block a valid download in restricted browsers.
-      }
-    }
-
-    function getStoredWindowsWaitlistEmail() {
-      try {
-        return window.localStorage.getItem(windowsWaitlistStorageKey) || "";
-      } catch (error) {
-        return "";
-      }
-    }
-
-    function setStoredWindowsWaitlistEmail(email) {
-      try {
-        window.localStorage.setItem(windowsWaitlistStorageKey, email);
-      } catch (error) {
-        // Email capture should still work when localStorage is unavailable.
-      }
-    }
-
-    function openEmailGate(link) {
-      pendingDownloadLink = link;
-      pendingDownloadUrl = link.getAttribute("href") || "/api/download";
-      emailGateError.textContent = "";
-      emailGateSubmit.disabled = false;
-      emailGateSubmit.textContent = "Start download";
-      emailGateInput.value = getStoredDownloadEmail();
-      emailGate.hidden = false;
-      document.body.classList.add("email-gate-open");
-      window.setTimeout(() => emailGateInput.focus(), 0);
-    }
-
-    function openWindowsWaitlist() {
-      if (!windowsWaitlistGate || !windowsWaitlistInput || !windowsWaitlistSubmit || !windowsWaitlistStatus) return;
-
-      windowsWaitlistStatus.textContent = "";
-      windowsWaitlistStatus.classList.remove("is-error", "is-success");
-      windowsWaitlistSubmit.disabled = false;
-      windowsWaitlistSubmit.textContent = "Join waitlist";
-      windowsWaitlistInput.value = getStoredWindowsWaitlistEmail();
-      windowsWaitlistGate.hidden = false;
-      document.body.classList.add("email-gate-open");
-      window.setTimeout(() => windowsWaitlistInput.focus(), 0);
-    }
-
-    function closeEmailGate(options = {}) {
-      emailGate.hidden = true;
-      document.body.classList.remove("email-gate-open");
-      emailGateError.textContent = "";
-
-      if (!options.keepPending && pendingDownloadLink) {
-        pendingDownloadLink.focus();
-        pendingDownloadLink = null;
-      }
-    }
-
-    function closeWindowsWaitlist() {
-      if (!windowsWaitlistGate || !windowsWaitlistStatus) return;
-
-      windowsWaitlistGate.hidden = true;
-      document.body.classList.remove("email-gate-open");
-      windowsWaitlistStatus.textContent = "";
-      windowsWaitlistStatus.classList.remove("is-error", "is-success");
-    }
-
-    function startDownload(url) {
-      ping("Starting your download...");
-      window.location.assign(url || "/api/download");
-    }
-
-    async function recordDownloadEmail(email, source) {
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 2800);
-
-      try {
-        const response = await fetch("/api/download-lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email,
-            source,
-            page: window.location.pathname
-          }),
-          signal: controller.signal
-        });
-
-        if (!response.ok) {
-          throw new Error("Lead capture returned " + response.status);
-        }
-
-        return true;
-      } catch (error) {
-        console.warn("Sidestream download email capture failed", error);
-        return false;
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    }
-
-    function getMobileDownloadIdempotencyKey(email) {
-      if (mobileDownloadAttemptEmail === email && mobileDownloadAttemptKey) {
-        return mobileDownloadAttemptKey;
-      }
-      mobileDownloadAttemptEmail = email;
-      if (window.crypto && typeof window.crypto.randomUUID === "function") {
-        mobileDownloadAttemptKey = window.crypto.randomUUID();
-      } else {
-        mobileDownloadAttemptKey = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      }
-      return mobileDownloadAttemptKey;
-    }
-
-    function getMobileDownloadCampaign() {
-      const params = new URLSearchParams(window.location.search);
-      const safeCampaignValue = (name) => {
-        const value = (params.get(name) || "").trim().toLowerCase();
-        return value.length <= 100 && /^[a-z0-9][a-z0-9._~-]*$/.test(value)
-          ? value
-          : undefined;
-      };
-      return {
-        utmSource: safeCampaignValue("utm_source"),
-        utmMedium: safeCampaignValue("utm_medium"),
-        utmCampaign: safeCampaignValue("utm_campaign"),
-        utmContent: safeCampaignValue("utm_content")
-      };
     }
 
     function recordReferralVisit() {
@@ -620,296 +414,6 @@
 
     observeAcquisitionEntry();
     recordReferralVisit();
-
-    function focusMobileDownloadForm() {
-      if (!mobileDownloadForm || !mobileDownloadInput) return;
-      if (mobileDownloadFields) mobileDownloadFields.hidden = false;
-      if (mobileDownloadEmailOption) {
-        mobileDownloadEmailOption.setAttribute("aria-expanded", "true");
-        mobileDownloadEmailOption.hidden = true;
-      }
-      mobileDownloadForm.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      window.setTimeout(() => mobileDownloadInput.focus(), reduceMotion ? 0 : 350);
-    }
-
-    function continuePendingDownload() {
-      const url = pendingDownloadUrl;
-      pendingDownloadLink = null;
-      startDownload(url);
-    }
-
-    function handleDownloadRequest(ev, el) {
-      if (ev.type === "auxclick") {
-        return;
-      }
-      if (mobileDownloadMedia.matches && mobileDownloadForm) {
-        ev.preventDefault();
-        focusMobileDownloadForm();
-        return;
-      }
-      ping("Starting your download...");
-    }
-
-    document.querySelectorAll("[data-download], [data-windows-download]").forEach((el) => {
-      el.addEventListener("click", (ev) => handleDownloadRequest(ev, el));
-      el.addEventListener("auxclick", (ev) => handleDownloadRequest(ev, el));
-    });
-    emailGateCloseControls.forEach((control) =>
-      control.addEventListener("click", () => closeEmailGate())
-    );
-    windowsWaitlistOpenControls.forEach((control) =>
-      control.addEventListener("click", openWindowsWaitlist)
-    );
-    windowsWaitlistCloseControls.forEach((control) =>
-      control.addEventListener("click", closeWindowsWaitlist)
-    );
-    window.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" && emailGate && !emailGate.hidden) {
-        closeEmailGate();
-      }
-      if (ev.key === "Escape" && windowsWaitlistGate && !windowsWaitlistGate.hidden) {
-        closeWindowsWaitlist();
-      }
-    });
-    emailGateForm.addEventListener("submit", async (ev) => {
-      ev.preventDefault();
-      const email = emailGateInput.value.trim().toLowerCase();
-
-      if (!isValidDownloadEmail(email)) {
-        emailGateError.textContent = "Enter a valid email address.";
-        emailGateInput.focus();
-        return;
-      }
-
-      emailGateError.textContent = "";
-      emailGateSubmit.disabled = true;
-      emailGateSubmit.textContent = "Starting...";
-
-      setStoredDownloadEmail(email);
-      await recordDownloadEmail(email, pendingDownloadUrl);
-      closeEmailGate({ keepPending: true });
-      continuePendingDownload();
-    });
-    if (mobileDownloadForm && mobileDownloadInput && mobileDownloadSubmit && mobileDownloadStatus) {
-      mobileDownloadInput.value = getStoredDownloadEmail();
-      if (mobileDownloadEmailOption && mobileDownloadFields) {
-        mobileDownloadEmailOption.addEventListener("click", () => {
-          mobileDownloadFields.hidden = false;
-          mobileDownloadEmailOption.setAttribute("aria-expanded", "true");
-          mobileDownloadEmailOption.hidden = true;
-          mobileDownloadInput.focus();
-        });
-      }
-      mobileDownloadForm.addEventListener("submit", async (ev) => {
-        ev.preventDefault();
-        const email = mobileDownloadInput.value.trim().toLowerCase();
-
-        mobileDownloadStatus.classList.remove("is-error", "is-success");
-        if (!isValidDownloadEmail(email)) {
-          mobileDownloadStatus.textContent = "Enter a valid email address.";
-          mobileDownloadStatus.classList.add("is-error");
-          mobileDownloadInput.focus();
-          return;
-        }
-
-        mobileDownloadSubmit.disabled = true;
-        mobileDownloadSubmit.textContent = "Sending...";
-        mobileDownloadStatus.textContent = "Sending your Mac and Windows links...";
-        const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 10_000);
-
-        try {
-          const response = await fetch("/api/send-download-links", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Idempotency-Key": getMobileDownloadIdempotencyKey(email)
-            },
-            body: JSON.stringify({
-              email,
-              page: window.location.pathname,
-              ...getMobileDownloadCampaign()
-            }),
-            signal: controller.signal
-          });
-          if (!response.ok) {
-            const error = new Error("Download-link email returned " + response.status);
-            error.status = response.status;
-            throw error;
-          }
-
-          setStoredDownloadEmail(email);
-          mobileDownloadInput.blur();
-          mobileDownloadStatus.textContent = "Sent. Check your inbox on your computer.";
-          mobileDownloadStatus.classList.add("is-success");
-          mobileDownloadSubmit.textContent = "Sent";
-        } catch (error) {
-          console.warn("Sidestream download-link email failed", error);
-          mobileDownloadStatus.textContent = error && error.status === 429
-            ? "Too many requests. Try again in a few minutes."
-            : "Could not send the email. Try again.";
-          mobileDownloadStatus.classList.add("is-error");
-          mobileDownloadSubmit.disabled = false;
-          mobileDownloadSubmit.textContent = "Email it to me";
-        } finally {
-          window.clearTimeout(timeout);
-        }
-      });
-      if (mobileDownloadCopyLink && mobileDownloadLinkFields && mobileDownloadLink && mobileDownloadCopyReadyLink) {
-        let computerLink = "";
-        let preparingComputerLink = false;
-        const canShareComputerLink = typeof navigator.share === "function";
-        const readyLabel = canShareComputerLink
-          ? (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "AirDrop link to your computer" : "Share link")
-          : "Copy link";
-
-        function clearComputerLinkStatus() {
-          mobileDownloadStatus.classList.remove("is-error", "is-success");
-          mobileDownloadStatus.textContent = "";
-        }
-
-        function showComputerLinkFallback(show) {
-          mobileDownloadLinkFields.hidden = !show;
-          mobileDownloadCopyReadyLink.hidden = !canShareComputerLink;
-          mobileDownloadCopyLink.setAttribute("aria-expanded", String(show));
-        }
-
-        async function copyComputerLink(button) {
-          if (!computerLink || button.disabled) return;
-          clearComputerLinkStatus();
-          button.disabled = true;
-          try {
-            // Called directly by a tap, before any network request or other await.
-            await navigator.clipboard.writeText(computerLink);
-            button.textContent = "Secure link copied";
-          } catch {
-            showComputerLinkFallback(true);
-            mobileDownloadLink.focus();
-            mobileDownloadLink.select();
-            mobileDownloadLink.setSelectionRange(0, computerLink.length);
-            mobileDownloadStatus.textContent = "Touch and hold the link to copy it, then open it on your computer.";
-            button.textContent = "Copy link";
-          } finally {
-            button.disabled = false;
-          }
-        }
-
-        mobileDownloadCopyReadyLink.addEventListener("click", () => copyComputerLink(mobileDownloadCopyReadyLink));
-        mobileDownloadCopyLink.addEventListener("click", async () => {
-          if (mobileDownloadCopyLink.disabled) return;
-          clearComputerLinkStatus();
-          if (computerLink) {
-            if (!canShareComputerLink) return copyComputerLink(mobileDownloadCopyLink);
-            showComputerLinkFallback(false);
-            mobileDownloadCopyLink.disabled = true;
-            try {
-              // The link is already prepared, so sharing retains this tap's activation.
-              await navigator.share({
-                title: "Download Sidestream",
-                text: "Open this secure Sidestream download link on your computer.",
-                url: computerLink
-              });
-              mobileDownloadCopyLink.textContent = "Link shared";
-            } catch (error) {
-              mobileDownloadCopyLink.textContent = readyLabel;
-              if (!error || error.name !== "AbortError") {
-                showComputerLinkFallback(true);
-                mobileDownloadStatus.textContent = "Sharing isn't available in this browser. Copy the link below or enter your email.";
-              }
-            } finally {
-              mobileDownloadCopyLink.disabled = false;
-            }
-            return;
-          }
-
-          return prepareComputerLink();
-        });
-
-        async function prepareComputerLink() {
-          if (computerLink || preparingComputerLink) return;
-          preparingComputerLink = true;
-          mobileDownloadCopyLink.disabled = true;
-          mobileDownloadCopyLink.setAttribute("aria-busy", "true");
-          mobileDownloadCopyLink.textContent = "Preparing your link...";
-          const controller = new AbortController();
-          const timeout = window.setTimeout(() => controller.abort(), 10_000);
-          try {
-            const response = await fetch("/api/send-download-links", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ handoffOnly: true }),
-              signal: controller.signal
-            });
-            if (!response.ok) throw new Error("Computer handoff returned " + response.status);
-            const result = await response.json();
-            if (!result || typeof result.handoffUrl !== "string") {
-              throw new Error("Computer handoff response was invalid");
-            }
-            const url = new URL(result.handoffUrl);
-            if (url.origin !== "https://sidestream.tv" || url.pathname !== "/api/send-download-links" ||
-                url.searchParams.size !== 1 || !url.searchParams.get("handoff") || url.hash || url.username || url.password) {
-              throw new Error("Computer handoff URL was invalid");
-            }
-            computerLink = result.handoffUrl;
-            mobileDownloadLink.value = computerLink;
-            mobileDownloadCopyLink.textContent = readyLabel;
-          } catch {
-            mobileDownloadStatus.textContent = "Could not create the computer link. Try again or enter your email.";
-            mobileDownloadStatus.classList.add("is-error");
-            mobileDownloadCopyLink.textContent = "Try again";
-          } finally {
-            window.clearTimeout(timeout);
-            preparingComputerLink = false;
-            mobileDownloadCopyLink.setAttribute("aria-busy", "false");
-            mobileDownloadCopyLink.disabled = false;
-          }
-        }
-
-        // Prepare before the tap: iOS sharing requires fresh user activation.
-        // Keep the raw link hidden unless native sharing or copying fails.
-        if (mobileDownloadMedia.matches) prepareComputerLink();
-        mobileDownloadMedia.addEventListener("change", () => {
-          if (mobileDownloadMedia.matches) prepareComputerLink();
-        });
-      }
-    }
-    if (windowsWaitlistForm && windowsWaitlistInput && windowsWaitlistSubmit && windowsWaitlistStatus) {
-      windowsWaitlistForm.addEventListener("submit", async (ev) => {
-        ev.preventDefault();
-        const email = windowsWaitlistInput.value.trim().toLowerCase();
-
-        windowsWaitlistStatus.classList.remove("is-error", "is-success");
-        if (!isValidDownloadEmail(email)) {
-          windowsWaitlistStatus.textContent = "Enter a valid email address.";
-          windowsWaitlistStatus.classList.add("is-error");
-          windowsWaitlistInput.focus();
-          return;
-        }
-
-        windowsWaitlistStatus.textContent = "";
-        windowsWaitlistSubmit.disabled = true;
-        windowsWaitlistSubmit.textContent = "Joining...";
-
-        const captured = await recordDownloadEmail(email, "windows-waitlist");
-        if (!captured) {
-          windowsWaitlistStatus.textContent = "Could not save that email. Try again.";
-          windowsWaitlistStatus.classList.add("is-error");
-          windowsWaitlistSubmit.disabled = false;
-          windowsWaitlistSubmit.textContent = "Notify me";
-          return;
-        }
-
-        setStoredWindowsWaitlistEmail(email);
-        windowsWaitlistStatus.textContent = "You're on the Windows list. We will notify you when it is ready.";
-        windowsWaitlistStatus.classList.add("is-success");
-        windowsWaitlistSubmit.textContent = "Joined";
-      });
-    }
-    document.querySelectorAll("[data-purchase]").forEach((el) =>
-      el.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        window.location.assign("/upgrade.html");
-      })
-    );
 </script>
-</body></html>
+</body>
+</html>
